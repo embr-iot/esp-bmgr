@@ -1,0 +1,7 @@
+version: 0.1.0
+description: embr-iot board support collection
+
+tags:
+  - board_manager
+  - esp_board_manager
+  - embr
