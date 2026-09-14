@@ -1,0 +1,4 @@
+board: adafruit_feather_s3_tft
+chip: esp32s3
+description: adafruit_feather_s3_tft board configuration
+manufacturer: Adafruit

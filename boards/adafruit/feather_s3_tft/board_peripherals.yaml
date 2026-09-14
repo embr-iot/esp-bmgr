@@ -1,0 +1,178 @@
+# Some guidance from
+# https://github.com/espressif/esp-board-manager/blob/2beb9b22b0892b343bd555a1ebc9929a7edce8fc/esp_friends_boards/esp32_s3_box_2/board_devices.yaml
+
+peripherals:
+  - name: adc_oneshot
+    type: adc
+    role: oneshot
+    config:
+      # ADC unit, optional values are ADC_UNIT_1 and ADC_UNIT_2, should be less than 'SOC_ADC_PERIPH_NUM'
+      # please check the 'SOC_ADC_PERIPH_NUM' in 'soc/soc_caps.h' for the valid values
+      unit_id: ADC_UNIT_1  # ADC unit ID
+
+      # ADC attenuation. Different parameters determine the range of the ADC. (default: ADC_ATTEN_DB_0)
+      atten: ADC_ATTEN_DB_0
+      # Valid values:
+      # - ADC_ATTEN_DB_0
+      # - ADC_ATTEN_DB_2_5
+      # - ADC_ATTEN_DB_6
+      # - ADC_ATTEN_DB_12
+      # - ADC_ATTEN_DB_11 (deprecated)
+
+      # ADC raw output bitwidth. (default: ADC_BITWIDTH_DEFAULT)
+      bit_width: ADC_BITWIDTH_DEFAULT
+      # Valid values:
+      # - ADC_BITWIDTH_9
+      # - ADC_BITWIDTH_10
+      # - ADC_BITWIDTH_11
+      # - ADC_BITWIDTH_12
+      # - ADC_BITWIDTH_13
+      # - ADC_BITWIDTH_DEFAULT (Default ADC output bits, max supported width will be selected)
+      # - SOC_ADC_DIGI_MAX_BITWIDTH
+      # - positive integer supported by the target ADC driver
+
+      # ADC channel to be used.
+      # Use adc_oneshot_io_to_channel() and adc_oneshot_channel_to_io() to get the corresponding relationship between ADC channels and ADC IO.
+      channel_id: 4                      # ADC channel ID
+
+      # Clock source for ADC module.
+      # Please refer to soc/clk_tree_defs.h, see 'soc_periph_adc_digi_clk_src_t' for valid values
+      clk_src: ADC_RTC_CLK_SRC_DEFAULT
+
+      # ULP mode selection. (default: ADC_ULP_MODE_DISABLE)
+      ulp_mode: ADC_ULP_MODE_DISABLE
+      # Valid values:
+      # - ADC_ULP_MODE_DISABLE
+      # - ADC_ULP_MODE_FSM
+      # - ADC_ULP_MODE_RISCV
+      # - ADC_ULP_MODE_LP_CORE
+
+
+  - name: gpio0
+    type: gpio
+    config:
+      # GPIO pin number (required, no default - must be >= 0)
+      pin: 0                   # [IO] GPIO pin number
+
+      # GPIO mode (default: GPIO_MODE_INPUT)
+      mode: "GPIO_MODE_INPUT"  # GPIO mode
+      # Valid modes:
+      # - GPIO_MODE_INPUT
+      # - GPIO_MODE_OUTPUT
+      # - GPIO_MODE_INPUT_OUTPUT
+      # - GPIO_MODE_OUTPUT_OD
+      # - GPIO_MODE_INPUT_OUTPUT_OD
+
+      # Pull-up resistor (default: false)
+      pull_up: false
+
+      # Pull-down resistor (default: false)
+      pull_down: false
+
+      # Interrupt type (default: GPIO_INTR_DISABLE)
+      intr_type: "GPIO_INTR_DISABLE"
+      # Valid interrupt types:
+      # - GPIO_INTR_DISABLE
+      # - GPIO_INTR_POSEDGE
+      # - GPIO_INTR_NEGEDGE
+      # - GPIO_INTR_ANYEDGE
+      # - GPIO_INTR_LOW_LEVEL
+      # - GPIO_INTR_HIGH_LEVEL
+
+      # Default output level (default: 0)
+      default_level: 0
+      # Valid values: 0 or 1
+
+  - name: gpio1
+    type: gpio
+    config:
+      pin: 1
+      mode: GPIO_MODE_INPUT
+      pull_up: false
+      pull_down: true
+      intr_type: GPIO_INTR_DISABLE
+      default_level: 0
+
+  - name: gpio2
+    type: gpio
+    config:
+      pin: 2
+      mode: GPIO_MODE_INPUT
+      pull_up: false
+      pull_down: true
+      intr_type: GPIO_INTR_DISABLE
+      default_level: 0
+
+  - name: gpio_lcd_bl
+    type: gpio
+    config:
+      pin: 45
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  - name: gpio_lcd_power
+    type: gpio
+    config:
+      pin: 7
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  - name: spi_master
+    type: spi
+    config:
+      # SPI bus configuration
+      spi_bus_config:
+        spi_port: SPI2_HOST
+
+        # Standard SPI pins (union fields - use either dataX_io_num or traditional names)
+        # MOSI pin (default: -1, not set)
+        mosi_io_num: 35                     # [IO] MOSI pin
+        # Alternative: data0_io_num: -1
+
+        # MISO pin (default: -1, not set)
+        miso_io_num: -1                     # [IO] MISO pin
+        # Alternative: data1_io_num: -1
+
+        # SCLK pin (default: -1, not set)
+        sclk_io_num: 36                     # [IO] SCLK pin
+
+        # Quad SPI pins (union fields)
+        # Quad Write Protect pin (default: -1, not set)
+        quadwp_io_num: -1                   # [IO] Quad Write Protect pin
+        # Alternative: data2_io_num: -1
+
+        # Quad Hold pin (default: -1, not set)
+        quadhd_io_num: -1                   # [IO] Quad Hold pin
+        # Alternative: data3_io_num: -1
+
+        # Octal mode pins (optional)
+        # Data pin 4 (default: -1, not set)
+        data4_io_num: -1                    # [IO] Data pin 4
+        # Data pin 5 (default: -1, not set)
+        data5_io_num: -1                    # [IO] Data pin 5
+        # Data pin 6 (default: -1, not set)
+        data6_io_num: -1                    # [IO] Data pin 6
+        # Data pin 7 (default: -1, not set)
+        data7_io_num: -1                    # [IO] Data pin 7
+
+        # Data IO default level (default: false)
+        data_io_default_level: false
+
+        # Maximum transfer size (default: 4092)
+        max_transfer_sz: 4092
+
+        # DMA burst size in bytes (IDF v6.1+; 0 uses driver default)
+        dma_burst_size: 0
+
+        # Flags (default: 0)
+        flags: 0
+
+        # ISR CPU affinity (default: ESP_INTR_CPU_AFFINITY_AUTO)
+        isr_cpu_id: "ESP_INTR_CPU_AFFINITY_AUTO"
+        # Valid values:
+        # - ESP_INTR_CPU_AFFINITY_AUTO
+        # - ESP_INTR_CPU_AFFINITY_0
+        # - ESP_INTR_CPU_AFFINITY_1
+
+        # Interrupt flags (default: 0)
+        intr_flags: 0
