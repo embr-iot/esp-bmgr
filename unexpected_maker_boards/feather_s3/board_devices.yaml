@@ -1,0 +1,63 @@
+devices:
+  - name: gpio_button_0            # The name of the device, must be unique
+    type: button                   # The type of the device
+    sub_type: gpio                 # Button sub type: "gpio", "adc_single", or "adc_multi"
+    config:
+      # GPIO Configuration
+      active_level: 0              # Active level (0-low, 1-high) when button is pressed
+      enable_power_save: false     # Enable power save mode (default: false)
+      disable_pull: false          # Disable internal pull-up/pull-down (default: false)
+
+      # Button Timing Configuration
+      long_press_time: 2000        # Long press time in milliseconds (default: 2000)
+      short_press_time: 100        # Short press time in milliseconds (default: 100)
+
+      # Event Configuration (NEW - Easy button features)
+      events_cfg:
+        press_down: true           # Enable press down event (default: true)
+        press_up: true             # Enable press up event (default: true)
+        single_click: true         # Enable single click event (default: true)
+        double_click: true         # Enable double click event (default: true)
+        multi_click: false         # Enable multi click event (default: false)
+        click_counts: []           # Multi click counts configuration (default: [])
+                                   # eg: Set to [3, 4] means enable multi_click event with 3 and 4 counts
+        long_press_start: true     # Enable long press start event (default: true)
+        long_press_start_time: []  # Long press start time configuration in ms (default: [])
+                                   # eg: Set to [3000, 4000] means enable long_press_start event with 3 and 4 seconds
+        long_press_hold: false     # Enable long press hold event (default: false)
+        long_press_up: true        # Enable long press up event (default: true)
+        long_press_up_time: []     # Long press up time configuration in ms (default: [])
+        press_repeat: false        # Enable press repeat event (default: false)
+        press_repeat_done: false   # Enable press repeat done event (default: false)
+        press_end: false           # Enable press end event (default: false)
+    peripherals:
+      - name: gpio                 # GPIO peripheral name
+
+
+  - name: led_strip
+    type: led_strip                      # The type of the device, must be led_strip
+    chip: ws2812                         # LED strip chip/model name
+    sub_type: rmt                        # The sub type: rmt or spi
+    version: 1.0.0
+    config:
+      strip_gpio_num: 37                 # [IO] GPIO used to output LED strip data signal
+      max_leds: 1                        # Number of LEDs in the strip
+      led_model: LED_MODEL_WS2812        # LED model timing profile
+      # Valid values include:
+      # - LED_MODEL_WS2812
+      # - LED_MODEL_SK6812
+      # - LED_MODEL_WS2811
+      # - LED_MODEL_WS2816
+      color_component_format: LED_STRIP_COLOR_COMPONENT_FMT_GRB  # Per-pixel color component order
+      # Common values include:
+      # - LED_STRIP_COLOR_COMPONENT_FMT_GRB
+      # - LED_STRIP_COLOR_COMPONENT_FMT_RGB
+      # - LED_STRIP_COLOR_COMPONENT_FMT_GRBW
+      # - LED_STRIP_COLOR_COMPONENT_FMT_RGBW
+      invert_out: false                  # Invert output signal level (default: false)
+      # led_strip_rmt_config_t fields
+      rmt:
+        clk_src: RMT_CLK_SRC_DEFAULT     # RMT clock source (rmt_clock_source_t)
+        resolution_hz: 10000000          # RMT tick resolution in Hz; 0 lets driver use default 10MHz
+        mem_block_symbols: 0             # RMT symbols per channel block; 0 lets driver choose default size
+        with_dma: false                  # Use DMA for RMT transmission when target supports it

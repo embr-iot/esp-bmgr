@@ -103,11 +103,12 @@ peripherals:
       intr_type: GPIO_INTR_DISABLE
       default_level: 0
 
-  - name: gpio_neopixel
-    type: gpio
-    config:
-      pin: 33
-      mode: GPIO_MODE_OUTPUT
+  # led_strip device takes over this
+  #- name: gpio_neopixel
+  #  type: gpio
+  #  config:
+  #    pin: 33
+  #    mode: GPIO_MODE_OUTPUT
 
   - name: gpio_neopixel_power
     type: gpio

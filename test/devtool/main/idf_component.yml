@@ -1,8 +1,10 @@
 ## IDF Component Manager Manifest File
 dependencies:
-  espressif/esp_board_manager: '*'
+  espressif/esp_board_manager: ^0.7.2
   adafruit_boards:
     path: ../../../adafruit_boards
+  unexpected_maker_boards:
+    path: ../../../unexpected_maker_boards
   embr-bmgr-lvgl:
     matches:
       - if: '$CONFIG{ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT} == True'

@@ -6,6 +6,7 @@
 namespace embr::bmgr {
 
 // 14SEP26 MB DEBT: Refactor put this out into a discrete embr-bmgr lib
+// As frequently pops up, PGESP-74 concerns interfere with that
 class dev_display_lcd
 {
     dev_display_lcd_handles_t* handle_;
