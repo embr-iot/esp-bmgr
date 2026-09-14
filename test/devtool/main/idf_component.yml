@@ -1,0 +1,5 @@
+## IDF Component Manager Manifest File
+dependencies:
+  espressif/esp_board_manager: '*'
+  adafruit_boards:
+    path: ../../../adafruit_boards

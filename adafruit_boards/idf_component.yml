@@ -1,5 +1,5 @@
 version: 0.1.0
-description: embr-iot board support collection: Adafruit
+description: "embr-iot board support collection: Adafruit"
 
 tags:
   - board_manager
