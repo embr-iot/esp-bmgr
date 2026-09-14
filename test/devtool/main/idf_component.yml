@@ -3,4 +3,8 @@ dependencies:
   espressif/esp_board_manager: '*'
   adafruit_boards:
     path: ../../../adafruit_boards
+  embr-bmgr-lvgl:
+    matches:
+      - if: '$CONFIG{ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT} == True'
+    path: ../../../lib/embr-bmgr-lvgl
   espressif/console_simple_init: ^1.1.0

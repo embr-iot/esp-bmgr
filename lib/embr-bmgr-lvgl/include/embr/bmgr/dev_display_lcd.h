@@ -1,0 +1,22 @@
+#pragma once
+
+#include <esp_board_manager.h>
+#include <esp_board_manager_includes.h>
+
+namespace embr::bmgr {
+
+// 14SEP26 MB DEBT: Refactor put this out into a discrete embr-bmgr lib
+class dev_display_lcd
+{
+    dev_display_lcd_handles_t* handle_;
+    dev_display_lcd_config_t* config_;
+
+public:
+    esp_err_t init(const char* name);
+
+    dev_display_lcd_handles_t* handle() const { return handle_; }
+    dev_display_lcd_config_t* config() const { return config_; }
+};
+
+}
+

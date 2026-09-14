@@ -1,0 +1,6 @@
+version: 0.1.0
+description: bmgr + lvgl glue
+
+dependencies:
+  espressif/esp_board_manager: '*'
+  espressif/esp_lvgl_port: ^2.9.0
