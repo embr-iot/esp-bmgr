@@ -3,3 +3,4 @@ dependencies:
   espressif/esp_board_manager: '*'
   adafruit_boards:
     path: ../../../adafruit_boards
+  espressif/console_simple_init: ^1.1.0
