@@ -68,6 +68,21 @@ devices:
     peripherals:
       - gpio_name: gpio_lcd_power
 
+  # 14SEP26 MB TODO: Still need to actually init this guy
+  - name: battery_gauge
+    type: custom
+    chip: max17048
+
+    peripherals:
+      - name: i2c_master
+
+    config:
+      i2c_address: 0x36
+
+    dependencies:
+      espressif/max17048:
+        version: "^0.1.2"
+
   - name: display_lcd          # The name of the device, must be unique
     type: display_lcd          # The type of the device, must be unique
     version: 1.0.0

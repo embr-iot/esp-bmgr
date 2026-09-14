@@ -103,6 +103,18 @@ peripherals:
       intr_type: GPIO_INTR_DISABLE
       default_level: 0
 
+  - name: gpio_neopixel
+    type: gpio
+    config:
+      pin: 33
+      mode: GPIO_MODE_OUTPUT
+
+  - name: gpio_neopixel_power
+    type: gpio
+    config:
+      pin: 21
+      mode: GPIO_MODE_OUTPUT
+
   - name: gpio_lcd_bl
     type: gpio
     config:
@@ -176,3 +188,11 @@ peripherals:
 
         # Interrupt flags (default: 0)
         intr_flags: 0
+
+  - name: i2c_master
+    type: i2c
+    config:
+      # I2C pins configuration
+      pins:
+        sda: 3                     # [IO] SDA pin
+        scl: 4                     # [IO] SCL pin
