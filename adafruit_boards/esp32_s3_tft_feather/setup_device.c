@@ -12,7 +12,12 @@
 #include <esp_check.h>
 #include <esp_log.h>
 
-static const char* TAG = "PGESP-106::adafruit_feather_s3_tft";
+static const char* TAG = "embr::bmgr";
+
+// 14SEP26 DEBT: Adafruit ESP32 S3 TFT feather *always* has
+// st7789 - just keeping the conditional parts anticipating
+// some kind of refactor into a more reusable chunk of code,
+// though that is seeming less and less likely
 
 #if __has_include(<esp_lcd_panel_st7789.h>)
 #define HAS_ST7789  1

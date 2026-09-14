@@ -12,6 +12,12 @@
 static const char* TAG = "embr::bmgr::lvgl";
 
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
+// 14SEP26 MB DEBT: Strangely, swapxy's conversion from:
+// unsigned char -> unsigned int : 1 (bit field)
+// triggers a narrowing conversion warning.  That's a pretty
+// wide brush to paint a warning, when assigning to a bit field
+// of a reduced size compared to an originating type.
+#pragma GCC diagnostic ignored "-Wnarrowing"
 
 namespace embr::bmgr {
 

@@ -1,0 +1,7 @@
+# See
+# https://learn.adafruit.com/adafruit-esp32-s3-tft-feather/overview
+# https://learn.adafruit.com/esp32-s3-reverse-tft-feather
+board: esp32_s3_tft_feather
+chip: esp32s3
+description: ESP32-S3 TFT board configuration
+manufacturer: Adafruit
