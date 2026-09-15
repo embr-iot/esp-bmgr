@@ -19,29 +19,6 @@ static const char* TAG = "embr::bmgr::lvgl";
 // of a reduced size compared to an originating type.
 #pragma GCC diagnostic ignored "-Wnarrowing"
 
-namespace embr::bmgr {
-
-esp_err_t dev_display_lcd::init(const char* name)
-{
-    ESP_RETURN_ON_ERROR(
-        esp_board_manager_get_device_handle(name, (void**)&handle_),
-        TAG, "Could not acquire lcd handle");
-
-    ESP_RETURN_ON_ERROR(
-        esp_board_manager_get_device_config(name, (void **)&config_),
-        TAG, "Could not acquire lcd config");
-
-    constexpr lvgl_port_cfg_t lvgl_cfg = ESP_LVGL_PORT_INIT_CONFIG();
-
-    ESP_RETURN_ON_ERROR(
-        lvgl_port_init(&lvgl_cfg),
-        TAG, "Could not initialize LVGL");
-
-    return ESP_OK;
-}
-
-}
-
 #if CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUB_SPI_SUPPORT
 //#error
 #endif
@@ -53,6 +30,12 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
     esp_err_t ret;
 
     if((ret = dev.init(name)) != ESP_OK)  return ret;
+
+    constexpr lvgl_port_cfg_t lvgl_cfg = ESP_LVGL_PORT_INIT_CONFIG();
+
+    ESP_RETURN_ON_ERROR(
+        lvgl_port_init(&lvgl_cfg),
+        TAG, "Could not initialize LVGL");
 
     esp_lcd_panel_handle_t panel_handle = dev.handle()->panel_handle;
     esp_lcd_panel_io_handle_t io_handle = dev.handle()->io_handle;

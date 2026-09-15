@@ -1,11 +1,6 @@
 ## IDF Component Manager Manifest File
 dependencies:
   espressif/esp_board_manager: ^0.7.2
-  espressif/m5stack_boards: '*'
-  adafruit_boards:
-    path: ../../../adafruit_boards
-  unexpected_maker_boards:
-    path: ../../../unexpected_maker_boards
   embr-bmgr:
     path: ../embr-bmgr
   espressif/console_simple_init: ^1.1.0
