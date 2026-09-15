@@ -1,0 +1,83 @@
+devices:
+  - name: button_boot
+    type: button
+    sub_type: gpio
+    config:
+      active_level: 1
+    peripherals:
+      - gpio_name: gpio0
+
+  - name: button_exit
+    type: button
+    sub_type: gpio
+    config:
+      active_level: 1
+    peripherals:
+      - gpio_name: gpio_exit
+
+  - name: button_menu
+    type: button
+    sub_type: gpio
+    config:
+      active_level: 1
+    peripherals:
+      - gpio_name: gpio_menu
+
+  - name: display_lcd          # The name of the device, must be unique
+    type: display_lcd          # The type of the device, must be unique
+    version: 1.0.0
+    sub_type: spi              # The sub type: dsi, spi, rgb, rgb_3wire_spi, parlio, or i80
+    chip: generic_lcd          # [TO_BE_CONFIRMED] LCD chip type (e.g., st77916, st7789, ili9341, gc9a01)
+    dependencies:
+      espressif/esp_lcd_generic: "*"  # [TO_BE_CONFIRMED] Component dependency for the LCD chip
+    config:
+      swap_xy: false
+      mirror_y: false
+      mirror_x: false
+      x_max: 320                          # [TO_BE_CONFIRMED] Horizontal resolution
+      y_max: 240                          # [TO_BE_CONFIRMED] Vertical resolution
+      invert_color: false                 # Invert color flag (default: false)
+      need_reset: true                    # Whether to reset the LCD panel during initialization (default: true)
+      frame_format: RGB565_BE              # Application frame-buffer format; keep consistent with lcd_panel_config data_endian
+      # esp_lcd_panel_io_spi_config_t fields for SPI communication
+      io_spi_config:
+        cs_gpio_num: -1                   # [IO] GPIO pin for Chip Select (default: -1)
+        dc_gpio_num: -1                   # [IO] GPIO pin for Data/Command (default: -1)
+        spi_mode: 0                       # Traditional SPI mode (0~3) (default: 0)
+        pclk_hz: 40000000                 # [TO_BE_CONFIRMED] Frequency of pixel clock (default: 40MHz)
+        trans_queue_depth: 1              # Size of internal transaction queue (default: 1)
+        lcd_cmd_bits: 8                   # Bit-width of LCD command (default: 8)
+        lcd_param_bits: 8                 # Bit-width of LCD parameter (default: 8)
+        cs_ena_pretrans: 0                # CS pre-transmission cycles (default: 0)
+        cs_ena_posttrans: 0               # CS post-transmission cycles (default: 0)
+        flags:
+          dc_high_on_cmd: false           # DC level = 1 indicates command transfer (default: false)
+          dc_low_on_data: false           # DC level = 0 indicates color data transfer (default: false)
+          dc_low_on_param: false          # DC level = 0 indicates parameter transfer (default: false)
+          octal_mode: false               # Octal mode (8 data lines) (default: false)
+          quad_mode: false                # Quad mode (4 data lines) (default: false)
+          sio_mode: false                 # Single line mode (default: false)
+          psram_dma_direct: false         # IDF v6.1+: DMA directly from PSRAM color buffers (default: false)
+          lsb_first: false                # false：MSB bit first；true：LSB bit first (default: false)
+          cs_high_active: false           # CS line is low active (default: false)
+
+      # esp_lcd_panel_dev_config_t fields for panel configuration
+      lcd_panel_config:
+        reset_gpio_num: -1                # Reset GPIO pin (default: -1); set to SoC pin [IO] when RST is on GPIO
+        rgb_ele_order: LCD_RGB_ELEMENT_ORDER_RGB  # [TO_BE_CONFIRMED] RGB element order (default: RGB)
+        # Valid values:
+        # - LCD_RGB_ELEMENT_ORDER_RGB
+        # - LCD_RGB_ELEMENT_ORDER_BGR
+        data_endian: LCD_RGB_DATA_ENDIAN_BIG      # [TO_BE_CONFIRMED] Verify the selected LCD driver consumes this field; if frame_format is omitted, BMGR may derive RGB565_LE/RGB565_BE from it
+        # Valid values:
+        # - LCD_RGB_DATA_ENDIAN_BIG
+        # - LCD_RGB_DATA_ENDIAN_LITTLE
+        bits_per_pixel: 16                # [TO_BE_CONFIRMED] Bits per pixel (default: 16)
+        flags:
+          reset_active_high: false        # Reset pin active level (default: false)
+
+        # Chip-specific configuration
+        vendor_config: ""                 # Vendor-specific configuration (default: empty string)
+
+    peripherals:
+      - spi_name: spi_master              # [TO_BE_CONFIRMED] SPI peripheral for LCD communication
