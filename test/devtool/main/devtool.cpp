@@ -29,7 +29,7 @@ extern "C" void app_main(void)
     ESP_ERROR_CHECK(ret);
 
 #ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
-    embr_lvgl_init("display_lcd");
+    embr_lvgl_init();
     lvgl_hello();
 #endif
 
