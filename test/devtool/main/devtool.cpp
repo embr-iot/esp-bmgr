@@ -13,6 +13,8 @@
 #include <esp_log.h>
 #include <nvs_flash.h>
 
+void lvgl_hello();
+
 extern "C" void app_main(void)
 {
     ESP_ERROR_CHECK(esp_board_manager_init());
@@ -27,6 +29,7 @@ extern "C" void app_main(void)
 
 #ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
     embr_lvgl_init("display_lcd");
+    lvgl_hello();
 #endif
 
     ESP_ERROR_CHECK(console_cmd_init());
