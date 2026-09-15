@@ -1,0 +1,4 @@
+board: bling
+chip: esp32s3
+description: Bling! board configuration
+manufacturer: Unexpected Maker

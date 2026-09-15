@@ -1,3 +1,7 @@
+#include <sdkconfig.h>
+
+#ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
+
 #include "embr/bmgr/dev_display_lcd.h"
 
 #include <esp_check.h>
@@ -20,4 +24,4 @@ esp_err_t dev_display_lcd::init(const char* name)
 }
 
 }
-
+#endif

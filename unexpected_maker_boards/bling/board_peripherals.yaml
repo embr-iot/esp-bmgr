@@ -1,0 +1,147 @@
+# https://github.com/UnexpectedMaker/bling/blob/main/pinout%20cards/BLING_Pinout.jpg
+
+peripherals:
+  - name: gpio10
+    type: gpio
+    config:
+      pin: 10
+      mode: GPIO_MODE_INPUT
+      pull_up: false
+      pull_down: true
+      default_level: 0
+
+  - name: gpio11
+    type: gpio
+    config:
+      pin: 11
+      mode: GPIO_MODE_INPUT
+      pull_up: false
+      pull_down: true
+      default_level: 0
+
+  - name: gpio33
+    type: gpio
+    config:
+      pin: 33
+      mode: GPIO_MODE_INPUT
+      pull_up: false
+      pull_down: true
+      default_level: 0
+
+  - name: gpio34
+    type: gpio
+    config:
+      pin: 34
+      mode: GPIO_MODE_INPUT
+      pull_up: false
+      pull_down: true
+      default_level: 0
+
+  - name: gpio_led_matrix_power
+    type: gpio
+    config:
+      pin: 21
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  - name: i2s_audio_out
+    type: i2s
+    role: master
+    format: std-out
+
+    config:
+      port: 0
+      sample_rate_hz: 48000
+      clk_src: "I2S_CLK_SRC_DEFAULT"
+      mclk_multiple: 256
+      data_bit_width: 16
+      slot_mode: "I2S_SLOT_MODE_STEREO"
+      slot_mask: "I2S_STD_SLOT_BOTH"
+      ws_width: 16
+
+      pins:
+        bclk: 2
+        ws: 1
+        dout: 3
+
+  # BLING! I2S microphone input
+  - name: i2s_audio_in
+    type: i2s
+    role: master
+    format: std-in
+
+    config:
+      port: 0
+      sample_rate_hz: 48000
+      clk_src: "I2S_CLK_SRC_DEFAULT"
+      mclk_multiple: 256
+      data_bit_width: 16
+      slot_mode: "I2S_SLOT_MODE_STEREO"
+      slot_mask: "I2S_STD_SLOT_BOTH"
+      ws_width: 16
+
+      pins:
+        bclk: 42
+        ws: 40
+        din: 41
+
+  - name: i2s_mic_select
+    type: gpio
+    role: io
+
+    config:
+      pin: 39
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: i2s_amp_enable
+    type: gpio
+    role: io
+
+    config:
+      pin: 4
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  - name: spi_master
+    type: spi
+    config:
+      # SPI bus configuration
+      spi_bus_config:
+        spi_port: SPI2_HOST
+
+        # Standard SPI pins (union fields - use either dataX_io_num or traditional names)
+        # MOSI pin (default: -1, not set)
+        mosi_io_num: 35                     # [IO] MOSI pin
+        # Alternative: data0_io_num: -1
+
+        # MISO pin (default: -1, not set)
+        miso_io_num: 37                     # [IO] MISO pin
+        # Alternative: data1_io_num: -1
+
+        # SCLK pin (default: -1, not set)
+        sclk_io_num: 36                     # [IO] SCLK pin
+
+        # Data IO default level (default: false)
+        data_io_default_level: false
+
+        # Flags (default: 0)
+        flags: 0
+
+        # ISR CPU affinity (default: ESP_INTR_CPU_AFFINITY_AUTO)
+        isr_cpu_id: "ESP_INTR_CPU_AFFINITY_AUTO"
+        # Valid values:
+        # - ESP_INTR_CPU_AFFINITY_AUTO
+        # - ESP_INTR_CPU_AFFINITY_0
+        # - ESP_INTR_CPU_AFFINITY_1
+
+        # Interrupt flags (default: 0)
+        intr_flags: 0
+
+  - name: i2c_master
+    type: i2c
+    config:
+      # I2C pins configuration
+      pins:
+        sda: 8                     # [IO] SDA pin
+        scl: 9                     # [IO] SCL pin

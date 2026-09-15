@@ -22,7 +22,7 @@ static esp_err_t cmd_registration_function(void)
 {
     args.arg1 = arg_str0("h", "host", "<host>", "Specify the host uri to connect to");
 
-    const esp_console_cmd_t mqtt_cmd = {
+    const esp_console_cmd_t c = {
         .command = "bmgr",
         .help = "Board Manager command",
         .hint = NULL,
@@ -30,7 +30,7 @@ static esp_err_t cmd_registration_function(void)
         .argtable = &args
     };
 
-    return ESP_OK;
+    return esp_console_cmd_register(&c);
 }
 
 static const console_cmd_plugin_desc_t __attribute__((section(".console_cmd_desc"), used)) PLUGIN = {
