@@ -1,3 +1,8 @@
 menu "embr::bmgr::lvgl"
 
+    config EMBR_LVGL_PSRAM_FRAMEBUFFER
+        bool "Place framebuffer in PSRAM"
+        default y
+        depends on SPIRAM
+
 endmenu

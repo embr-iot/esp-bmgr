@@ -1,3 +1,6 @@
+// Guidance from
+// https://github.com/espressif/esp-board-manager/blob/a00b85b22c28831693529a6af01a1f842529ae3b/esp_board_manager/test_apps/main/test_dev_lcd_init.c
+
 #include <embr/bmgr/dev_display_lcd.h>
 
 #include <esp_board_manager.h>
@@ -25,6 +28,8 @@ static const char* TAG = "embr::bmgr::lvgl";
 //#error
 #endif
 
+#define LVGL_FALLBACK_BUF_LINES     40
+
 using std::string_view;
 
 extern "C" esp_err_t embr_lvgl_init(const char* name)
@@ -45,13 +50,21 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
     esp_lcd_panel_io_handle_t io_handle = dev.handle()->io_handle;
     const dev_display_lcd_config_t* lcd_cfg = dev.config();
 
-    uint32_t lvgl_buffer_pixels = lcd_cfg->lcd_width * 40;
-    bool lvgl_double_buffer = true;
-    bool lvgl_use_spiram = false;
+#ifdef CONFIG_EMBR_LVGL_PSRAM_FRAMEBUFFER
+    const uint32_t lvgl_buffer_pixels = lcd_cfg->lcd_width * lcd_cfg->lcd_height;
+    const bool lvgl_use_spiram = true;
+    const bool lvgl_double_buffer = true;
+#else
+    const bool lvgl_use_spiram = false;
+    const bool lvgl_double_buffer = false;
+    uint32_t fallback_lines = lcd_cfg->lcd_height < LVGL_FALLBACK_BUF_LINES ? lcd_cfg->lcd_height : LVGL_FALLBACK_BUF_LINES;
+    const uint32_t lvgl_buffer_pixels = lcd_cfg->lcd_width * fallback_lines;
+#endif  /* CONFIG_SPIRAM */
 
     // DEBT: This is kinda-sorta SPI specific
 
-    const lvgl_port_display_cfg_t disp_cfg = {
+    lvgl_port_display_cfg_t disp_cfg
+    {
         .io_handle = io_handle,
         .panel_handle = panel_handle,
         .buffer_size = lvgl_buffer_pixels,
@@ -59,17 +72,19 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
         .hres = lcd_cfg->lcd_width,
         .vres = lcd_cfg->lcd_height,
         .monochrome = false,
-        .rotation = {
+        .rotation
+        {
             .swap_xy = lcd_cfg->swap_xy,
             .mirror_x = lcd_cfg->mirror_x,
             .mirror_y = lcd_cfg->mirror_y,
         },
-        .flags = {
+        .flags
+        {
             .buff_dma = !lvgl_use_spiram,
             .buff_spiram = lvgl_use_spiram,
 #if LVGL_VERSION_MAJOR >= 9
             .swap_bytes = lcd_cfg->frame_format == DEV_DISPLAY_LCD_FRAME_FORMAT_RGB565_BE,
-#endif  /* LVGL_VERSION_MAJOR >= 9 */
+#endif
         }
     };
 
@@ -79,17 +94,29 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
     
     if(sub_type == ESP_BOARD_DEVICE_LCD_SUB_TYPE_RGB)
     {
-        // FIX: Needs more love
-        lvgl_port_display_rgb_cfg_t rgb_cfg{};
+        lvgl_port_display_rgb_cfg_t rgb_cfg
+        {
+            .flags
+            {
+                .bb_mode = lcd_cfg->sub_cfg.rgb.panel_config.bounce_buffer_size_px > 0,
+                .avoid_tearing = lcd_cfg->sub_cfg.rgb.panel_config.num_fbs > 1,
+            },
+        };
+        disp_cfg.flags.direct_mode = rgb_cfg.flags.avoid_tearing;
 
         disp = lvgl_port_add_disp_rgb(&disp_cfg, &rgb_cfg);
     }
-    else
+    else if(sub_type == ESP_BOARD_DEVICE_LCD_SUB_TYPE_SPI)
     {
-        //assert(sub_type == ESP_BOARD_DEVICE_LCD_SUB_TYPE_SPI);
-
         disp = lvgl_port_add_disp(&disp_cfg);
     }
+    else
+        return ESP_ERR_NOT_SUPPORTED;
 
-    return ESP_OK;
+    if(disp)    return ESP_OK;
+
+    ESP_ERROR_CHECK_WITHOUT_ABORT(lvgl_port_stop());
+    ESP_ERROR_CHECK_WITHOUT_ABORT(lvgl_port_deinit());
+
+    return ESP_FAIL;
 }
