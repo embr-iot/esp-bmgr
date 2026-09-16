@@ -9,6 +9,8 @@
 #include <esp_check.h>
 #include <esp_log.h>
 
+#include <string_view>
+
 static const char* TAG = "embr::bmgr::lvgl";
 
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
@@ -22,6 +24,8 @@ static const char* TAG = "embr::bmgr::lvgl";
 #if CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUB_SPI_SUPPORT
 //#error
 #endif
+
+using std::string_view;
 
 extern "C" esp_err_t embr_lvgl_init(const char* name)
 {
@@ -39,7 +43,7 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
 
     esp_lcd_panel_handle_t panel_handle = dev.handle()->panel_handle;
     esp_lcd_panel_io_handle_t io_handle = dev.handle()->io_handle;
-    dev_display_lcd_config_t* lcd_cfg = dev.config();
+    const dev_display_lcd_config_t* lcd_cfg = dev.config();
 
     uint32_t lvgl_buffer_pixels = lcd_cfg->lcd_width * 40;
     bool lvgl_double_buffer = true;
@@ -69,7 +73,23 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
         }
     };
 
-    lv_display_t* disp = lvgl_port_add_disp(&disp_cfg);
+    [[maybe_unused]]
+    lv_display_t* disp;
+    string_view sub_type(lcd_cfg->sub_type);
+    
+    if(sub_type == ESP_BOARD_DEVICE_LCD_SUB_TYPE_RGB)
+    {
+        // FIX: Needs more love
+        lvgl_port_display_rgb_cfg_t rgb_cfg{};
+
+        disp = lvgl_port_add_disp_rgb(&disp_cfg, &rgb_cfg);
+    }
+    else
+    {
+        //assert(sub_type == ESP_BOARD_DEVICE_LCD_SUB_TYPE_SPI);
+
+        disp = lvgl_port_add_disp(&disp_cfg);
+    }
 
     return ESP_OK;
 }
