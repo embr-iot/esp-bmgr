@@ -131,6 +131,7 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
     lv_display_t* disp;
     string_view sub_type(lcd_cfg->sub_type);
     
+#if CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUB_RGB_SUPPORT
     if(sub_type == ESP_BOARD_DEVICE_LCD_SUB_TYPE_RGB)
     {
         lvgl_port_display_rgb_cfg_t rgb_cfg
@@ -145,10 +146,14 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
 
         disp = lvgl_port_add_disp_rgb(&disp_cfg, &rgb_cfg);
     }
-    else if(sub_type == ESP_BOARD_DEVICE_LCD_SUB_TYPE_SPI)
+#elif CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUB_SPI_SUPPORT
+    if(sub_type == ESP_BOARD_DEVICE_LCD_SUB_TYPE_SPI)
     {
         disp = lvgl_port_add_disp(&disp_cfg);
     }
+#else
+#error Unsupported display type
+#endif
     else
     {
         // DEBT: Need to goto a cleanup here and call deinit etc

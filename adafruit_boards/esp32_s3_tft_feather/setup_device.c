@@ -38,6 +38,6 @@ __attribute__((weak)) esp_err_t lcd_panel_factory_entry_t(
         esp_lcd_new_panel_st7789(io, panel_dev_config, ret_panel),
         TAG, "Couldn't init panel");
 
-    return esp_lcd_panel_set_gap(*ret_panel, 40, 53);
+    return esp_lcd_panel_set_gap(*ret_panel, 40, 52);
 }
 #endif
