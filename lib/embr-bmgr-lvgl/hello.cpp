@@ -1,4 +1,4 @@
-#include <esp_lvgl_port.h>
+#include <embr/bmgr/lvgl.h>
 
 #include <lvgl.h>
 
@@ -28,4 +28,8 @@ void lvgl_hello()
     ESP_LOGI(TAG, "lvgl_hello: exit");
 
     lvgl_port_unlock();
+
+#if CONFIG_EMBR_LVGL_THUNK
+    embr::lvgl::async_call([label]() { lv_label_set_text(label, "Hello world!"); });
+#endif
 }

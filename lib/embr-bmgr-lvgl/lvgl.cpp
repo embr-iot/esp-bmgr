@@ -1,6 +1,7 @@
 // Guidance from
 // https://github.com/espressif/esp-board-manager/blob/a00b85b22c28831693529a6af01a1f842529ae3b/esp_board_manager/test_apps/main/test_dev_lcd_init.c
 
+#include <embr/bmgr/lvgl.h>
 #include <embr/bmgr/dev_display_lcd.h>
 
 #include <esp_board_manager.h>
@@ -31,6 +32,45 @@ static const char* TAG = "embr::bmgr::lvgl";
 #define LVGL_FALLBACK_BUF_LINES     40
 
 using std::string_view;
+
+#if CONFIG_EMBR_LVGL_THUNK
+namespace embr::lvgl::detail {
+
+embr::layer1::thunk<
+    CONFIG_EMBR_LVGL_THUNK_QUEUE_SIZE,
+    embr::freertos::hw_mutex> thunk;
+
+}
+
+// EXPERIMENTAL
+template <class Context>
+static void worker(lv_indev_t* indev, lv_indev_data_t* data)
+{
+    // context not really used since a global thunk is appropriately matched
+    // to the single LVGL worker task anyway
+    [[maybe_unused]]
+    auto context = static_cast<Context*>(lv_indev_get_user_data(indev));
+
+    embr::lvgl::detail::thunk.poll();
+
+    data->enc_diff = 0;
+    data->state = LV_INDEV_STATE_RELEASED;
+}
+
+// EXPERIMENTAL
+// Backchannel a worker queue into esp port lvgl task through a fake encoder
+template <class Context = void>
+static void fake_encoder_init(lv_display_t* disp, Context* context = nullptr)
+{
+    lv_indev_t* indev = lv_indev_create();
+    lv_indev_set_type(indev, LV_INDEV_TYPE_ENCODER);
+    lv_indev_set_read_cb(indev, worker<Context>);
+    lv_indev_set_user_data(indev, context);
+    lv_indev_set_display(indev, disp);
+}
+#else
+static void fake_encoder_init(lv_display_t*, void* context = nullptr) {}
+#endif
 
 extern "C" esp_err_t embr_lvgl_init(const char* name)
 {
@@ -88,7 +128,6 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
         }
     };
 
-    [[maybe_unused]]
     lv_display_t* disp;
     string_view sub_type(lcd_cfg->sub_type);
     
@@ -111,9 +150,16 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
         disp = lvgl_port_add_disp(&disp_cfg);
     }
     else
+    {
+        // DEBT: Need to goto a cleanup here and call deinit etc
         return ESP_ERR_NOT_SUPPORTED;
+    }
 
-    if(disp)    return ESP_OK;
+    if(disp)
+    {
+        fake_encoder_init(disp);
+        return ESP_OK;
+    }
 
     ESP_ERROR_CHECK_WITHOUT_ABORT(lvgl_port_stop());
     ESP_ERROR_CHECK_WITHOUT_ABORT(lvgl_port_deinit());

@@ -1,5 +1,23 @@
 menu "embr::bmgr::lvgl"
 
+    config EMBR_LVGL_THUNK
+        bool "Activate our own advanced async_call"
+        default y
+        help
+            Somewhat experimental
+            Uses embr thunk to queue up calls to LVGL worker task.  This reduces
+            locking waits and also enjoys full embr thunk lambda support
+
+    config EMBR_LVGL_THUNK_QUEUE_SIZE
+        int "Size of async_call support queue"
+        default 128
+        depends on EMBR_LVGL_THUNK
+        help
+            Grow or shrink this number with the abstract ratio in mind HZ:FPS
+            HZ = how often you queue an event
+            FPS = obviously how fast rendering happens
+            Higher HZ and low FPS needs a larger buffer
+
     config EMBR_LVGL_PSRAM_FRAMEBUFFER
         bool "Place framebuffer in PSRAM"
         default y

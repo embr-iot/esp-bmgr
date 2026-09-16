@@ -4,5 +4,11 @@ description: bmgr + lvgl glue
 dependencies:
   espressif/esp_board_manager: ^0.7.2
   espressif/esp_lvgl_port: ^2.9.0
+  # 15SEP26 MB DEBT: This generates some warnings about naming, not sure what the issue is.
+  # embr *does* get pulled into build as expected
+  embr:
+    #git: git@github.com:malachi-iot/embr
+    git: https://github.com/malachi-iot/embr.git
+    version: v0.4.8
   embr-bmgr:
     path: ../embr-bmgr
