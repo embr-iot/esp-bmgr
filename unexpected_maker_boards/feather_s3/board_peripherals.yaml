@@ -34,6 +34,11 @@ peripherals:
       default_level: 0
       # Valid values: 0 or 1
 
+  - name: gpio_led
+    type: gpio
+    config:
+      pin: 13
+      mode: GPIO_MODE_OUTPUT
 
   - name: i2c_master
     type: i2c

@@ -1,0 +1,4 @@
+board: xiao_esp32c6
+chip: esp32s3
+description: Xiao ESP32C6
+manufacturer: Seeed Studio

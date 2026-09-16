@@ -1,0 +1,4 @@
+board: xiao_esp32s3_sense
+chip: esp32s3
+description: Xiao ESP32S3 Sense
+manufacturer: Seeed Studio

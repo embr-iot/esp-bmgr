@@ -17,6 +17,11 @@ peripherals:
       pin: 2
       mode: GPIO_MODE_INPUT
 
+  - name: gpio_led
+    type: gpio
+    config:
+      pin: 19
+      mode: GPIO_MODE_OUTPUT
 
   - name: uart_1
     type: uart
