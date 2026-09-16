@@ -4,31 +4,55 @@
 
 #include <argtable3/argtable3.h>
 
+#include <string_view>
+
 // Guidance from
 // https://github.com/espressif/esp-protocols/blob/d61a590e07e0df4c66e7ac43feeceb0f1e0866f9/components/console_cmd_mqtt/console_mqtt.c
+// https://docs.espressif.com/projects/arduino-esp32/en/latest/api/console.html
+
+#pragma GCC diagnostic ignored "-Wmissing-field-initializers"
 
 static struct
 {
     struct arg_str *arg1;
+    struct arg_end *end;
+
 }   args;
+
+using string = const std::string_view;
 
 static int cmd(int argc, char **argv)
 {
-    printf("Hello from user command.\n");
+    const int nerrors = arg_parse(argc, argv, (void**)&args);
+
+    if(nerrors)
+    {
+        arg_print_errors(stdout, args.end, argv[0]);
+        return -1;
+    }
+
+    [[maybe_unused]]
+    string arg1 = args.arg1->sval[0];
+    
     return 0;
 }
 
-esp_err_t cmd_registration_function(void)
+extern "C" esp_err_t cmd_registration_function(void)
 {
     args.arg1 = arg_str0("h", "host", "<host>", "Specify the host uri to connect to");
 
-    const esp_console_cmd_t c = {
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
+#endif
+
+    constexpr esp_console_cmd_t c
+    {
         .command = "bmgr",
         .help = "Board Manager command",
-        .hint = NULL,
         .func = &cmd,
         .argtable = &args
     };
+
+    args.end = arg_end(2);
 
     return esp_console_cmd_register(&c);
 }

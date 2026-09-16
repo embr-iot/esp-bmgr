@@ -1,4 +1,4 @@
-idf_component_register(SRCS "embr-bmgr-console.c"
+idf_component_register(SRCS "console.cpp"
     INCLUDE_DIRS "include"
     REQUIRES console)
 
