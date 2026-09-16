@@ -2,7 +2,7 @@
 // https://docs.espressif.com/projects/esp-board-manager/en/latest/references/devices/custom.html
 // https://components.espressif.com/components/espressif/max17048/versions/0.1.2/readme
 // https://github.com/espressif/esp-iot-solution/blob/4bb89480f7b7c7ed84efa2192a620053ce5b6edc/components/sensors/battery_fuel_gauge/max17048/
-
+// https://github.com/espressif/esp-board-manager/blob/a00b85b22c28831693529a6af01a1f842529ae3b/m5stack_boards/m5_atom_s3r/bmi270_sensor_hub.c
 #include <max17048.h>
 #include <dev_custom.h>
 
@@ -10,17 +10,27 @@
 #include <gen_board_device_custom.h>
 #include <esp_board_manager.h>
 
+#include <esp_log.h>
+
 // We may or may not be able to do our thing, depends on
 // https://github.com/espressif/esp-iot-solution/discussions/494
+// Opened up issue
+// https://github.com/espressif/esp-iot-solution/issues/784
+
+static const char* TAG = "esp32_s3_tft_feather";
 
 static int max17048_init(void* cfg, int cfg_size, void** device_handle)
 {
+    ESP_LOGV(TAG, "max17048_init: entry");
+
     auto config = (const dev_custom_battery_gauge_config_t*)cfg;
 
     i2c_master_bus_config_t* i2c_config = nullptr;
 
     // Never expect anything other than one i2c bus
     assert(config->peripheral_count == 1);
+
+    return 0;   // DEBT: Faking out success, we're not ready yet anyway
 
     // FIX: Obviously this isn't ready yet.  Waiting on further #494
     // R&D from above
@@ -45,6 +55,4 @@ static int max17048_deinit(void* device_handle)
     return max17048_delete(&handle) == ESP_OK ? 0 : -1;
 }
 
-// 16SEP26 MB FIX: Not picked up.  Probably some kind of C++ mangling thing.
-// extern "C" {} didn't help
-CUSTOM_DEVICE_IMPLEMENT(max17048, max17048_init, max17048_deinit);
+CUSTOM_DEVICE_IMPLEMENT(battery_gauge, max17048_init, max17048_deinit);

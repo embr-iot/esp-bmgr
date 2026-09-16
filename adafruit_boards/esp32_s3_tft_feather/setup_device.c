@@ -32,7 +32,7 @@ __attribute__((weak)) esp_err_t lcd_panel_factory_entry_t(
     // Not sure why Espressif example does this.
     //esp_lcd_panel_dev_config_t panel_dev_cfg = {0};
 
-    ESP_LOGI(TAG, "lcd_panel_factory_entry_t: entry");
+    ESP_LOGD(TAG, "lcd_panel_factory_entry_t: entry");
 
     ESP_RETURN_ON_ERROR(
         esp_lcd_new_panel_st7789(io, panel_dev_config, ret_panel),
