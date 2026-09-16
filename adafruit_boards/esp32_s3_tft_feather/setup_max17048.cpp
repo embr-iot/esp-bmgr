@@ -8,6 +8,7 @@
 
 #include <esp_board_device.h>
 #include <gen_board_device_custom.h>
+#include <esp_board_manager.h>
 
 // We may or may not be able to do our thing, depends on
 // https://github.com/espressif/esp-iot-solution/discussions/494
@@ -16,8 +17,19 @@ static int max17048_init(void* cfg, int cfg_size, void** device_handle)
 {
     auto config = (const dev_custom_battery_gauge_config_t*)cfg;
 
+    i2c_master_bus_config_t* i2c_config = nullptr;
+
+    // Never expect anything other than one i2c bus
+    assert(config->peripheral_count == 1);
+
     // FIX: Obviously this isn't ready yet.  Waiting on further #494
     // R&D from above
+
+    [[maybe_unused]]
+    esp_err_t err = esp_board_manager_get_periph_config(
+        config->peripheral_name,
+        reinterpret_cast<void**>(&i2c_config));
+
     i2c_bus_handle_t i2c_bus = nullptr;
 
     max17048_handle_t handle = max17048_create(
