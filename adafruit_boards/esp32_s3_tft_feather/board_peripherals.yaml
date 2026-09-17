@@ -129,7 +129,7 @@ peripherals:
       mode: GPIO_MODE_OUTPUT
       default_level: 1
 
-  - name: gpio_lcd_power
+  - name: gpio_tft_i2c_power
     type: gpio
     config:
       pin: 7

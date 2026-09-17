@@ -61,12 +61,18 @@ devices:
       - gpio_name: gpio_lcd_bl
 
   - name: lcd_power
-    type: gpio_ctrl
-    config:
-      active_level: 1
-      default_level: 1
+    type: power_ctrl
+    sub_type: gpio
     peripherals:
-      - gpio_name: gpio_lcd_power
+      - gpio_name: gpio_tft_i2c_power
+        active_level: 1
+
+  - name: neopixel_power
+    type: power_ctrl
+    sub_type: gpio
+    peripherals:
+      - gpio_name: gpio_neopixel_power
+        active_level: 1
 
   # 14SEP26 MB TODO: Still need to actually init this guy
   - name: battery_gauge
@@ -96,11 +102,9 @@ devices:
     version: 1.0.0
     sub_type: spi              # The sub type: dsi, spi, rgb, rgb_3wire_spi, parlio, or i80
     chip: st7789          # LCD chip type (e.g., st77916, st7789, ili9341, gc9a01)
+    power_ctrl_device: lcd_power
     depends_on:
       - lcd_bl
-      - lcd_power
-    #dependencies:
-    #  espressif/esp_lcd_generic: "*"  # st7789 built into idf
     config:
       swap_xy: true
       mirror_y: true
@@ -155,6 +159,7 @@ devices:
     chip: ws2812                         # LED strip chip/model name
     sub_type: rmt                        # The sub type: rmt or spi
     version: 1.0.0
+    power_ctrl_device: neopixel_power
     config:
       strip_gpio_num: 33                 # [IO] GPIO used to output LED strip data signal
       max_leds: 1                        # Number of LEDs in the strip
