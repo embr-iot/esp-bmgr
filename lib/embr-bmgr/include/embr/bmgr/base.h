@@ -7,8 +7,18 @@
 
 namespace embr::bmgr {
 
+// EXPERIMENTAL
 template <class Handle, class Config>
-class dev_base
+struct dev_traits
+{
+    using handle_type = Handle;
+    using config_type = Config;
+};
+
+namespace detail {
+
+template <class Handle, class Config>
+class dev
 {
     static constexpr const char* TAG = "embr::bmgr";
 
@@ -33,6 +43,8 @@ public:
     Handle* handle() const { return handle_; }
     Config* config() const { return config_; }
 };
+
+}
 
 }
 

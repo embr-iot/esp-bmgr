@@ -10,6 +10,7 @@
 
 #include <argtable3/argtable3.h>
 
+#include <charconv>
 #include <string_view>
 
 using namespace embr;
@@ -24,6 +25,7 @@ static struct
 {
     struct arg_str* cmd;
     struct arg_str* arg1;
+    struct arg_str* arg2;
     struct arg_end* end;
 
 }   args;
@@ -54,13 +56,24 @@ static int cmd(int argc, char **argv)
     string cmd = args.cmd->sval[0];
     [[maybe_unused]]
     string arg1 = sval_opt(args.arg1);
+    int int_arg1{};
 
-    if(cmd == "led_strip")
+    std::from_chars_result rc = std::from_chars(arg1.begin(), arg1.end(), int_arg1);
+
+    if(cmd == "gpio")
+    {
+#ifdef CONFIG_ESP_BOARD_PERIPH_GPIO_SUPPORT
+#else
+        ESP_LOGW(TAG, "No GPIO configured for this board");
+        return -1;
+#endif
+    }
+    else if(cmd == "led_strip")
     {
 #ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
         led_strip_handle_t handle = led_strip.handle()->strip_handle;
 
-        ESP_ERROR_CHECK(led_strip_set_pixel(handle, 0, 5, 5, 5));
+        ESP_ERROR_CHECK(led_strip_set_pixel(handle, int_arg1, 5, 5, 5));
         ESP_ERROR_CHECK(led_strip_refresh(handle));
 #else
         ESP_LOGW(TAG, "No LED strip for this board");
@@ -73,10 +86,14 @@ static int cmd(int argc, char **argv)
     return 0;
 }
 
+struct perip_iterator {};
+struct device_iterator {};
+
 extern "C" esp_err_t cmd_registration_function(void)
 {
-    args.cmd = arg_str1(nullptr, nullptr, "<command>", "led_strip");
-    args.arg1 = arg_str0("h", "host", "<host>", "Specify the host uri to connect to");
+    args.cmd = arg_str1(nullptr, nullptr, "<command>", "gpio|led_strip");
+    args.arg1 = arg_str0(nullptr, nullptr, "arg1", "numeric indicator for command (gpio# or strip led#)");
+    args.arg2 = arg_str0(nullptr, nullptr, "arg2", "tbd");
 
     void* cursor{};
     const char* name;
