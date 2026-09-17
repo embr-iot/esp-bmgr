@@ -1,10 +1,18 @@
+#include <sdkconfig.h>
+
 #include "embr/bmgr/console.h"
+
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
+#include <embr/bmgr/dev_led_strip.h>
+#endif
 
 #include <console_simple_init.h>
 
 #include <argtable3/argtable3.h>
 
 #include <string_view>
+
+using namespace embr;
 
 // Guidance from
 // https://github.com/espressif/esp-protocols/blob/d61a590e07e0df4c66e7ac43feeceb0f1e0866f9/components/console_cmd_mqtt/console_mqtt.c
@@ -42,6 +50,9 @@ extern "C" esp_err_t cmd_registration_function(void)
     args.arg1 = arg_str0("h", "host", "<host>", "Specify the host uri to connect to");
 
 #ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
+    bmgr::dev_led_strip led_strip;
+
+    led_strip.get("led_strip");
 #endif
 
     constexpr esp_console_cmd_t c

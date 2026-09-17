@@ -1,0 +1,38 @@
+#pragma once
+
+#include <esp_board_manager.h>
+#include <esp_board_manager_includes.h>
+
+#include <esp_check.h>
+
+namespace embr::bmgr {
+
+template <class Handle, class Config>
+class dev_base
+{
+    static constexpr const char* TAG = "embr::bmgr";
+
+protected:
+    Handle* handle_;
+    Config* config_;
+
+public:
+    esp_err_t get(const char* name)
+    {
+        ESP_RETURN_ON_ERROR(
+            esp_board_manager_get_device_handle(name, (void**)&handle_),
+            TAG, "Could not acquire handle");
+
+        ESP_RETURN_ON_ERROR(
+            esp_board_manager_get_device_config(name, (void **)&config_),
+            TAG, "Could not acquire config");
+
+        return ESP_OK;
+    }
+
+    Handle* handle() const { return handle_; }
+    Config* config() const { return config_; }
+};
+
+}
+
