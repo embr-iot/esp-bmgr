@@ -50,9 +50,17 @@ extern "C" esp_err_t cmd_registration_function(void)
     args.arg1 = arg_str0("h", "host", "<host>", "Specify the host uri to connect to");
 
 #ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
-    bmgr::dev_led_strip led_strip;
+    void* cursor{};
+    const char* name;
+    esp_err_t ret = esp_board_device_iterate_name_by_type(
+        ESP_BOARD_DEVICE_TYPE_LED_STRIP, &cursor, &name);
 
-    led_strip.get("led_strip");
+    if(ret == ESP_OK)
+    {
+        bmgr::dev_led_strip led_strip;
+
+        ESP_ERROR_CHECK(led_strip.get(name));
+    }
 #endif
 
     constexpr esp_console_cmd_t c
