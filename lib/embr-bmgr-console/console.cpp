@@ -22,10 +22,17 @@ using namespace embr;
 
 static struct
 {
-    struct arg_str *arg1;
-    struct arg_end *end;
+    struct arg_str* cmd;
+    struct arg_str* arg1;
+    struct arg_end* end;
 
 }   args;
+
+namespace {
+
+bmgr::dev_led_strip led_strip;
+
+}
 
 using string = const std::string_view;
 
@@ -39,28 +46,47 @@ static int cmd(int argc, char **argv)
         return -1;
     }
 
+    auto sval_opt = [](arg_str* arg) -> string
+    {
+        return arg->count > 0 ? arg->sval[0] : string{}; 
+    };
+
+    string cmd = args.cmd->sval[0];
     [[maybe_unused]]
-    string arg1 = args.arg1->sval[0];
+    string arg1 = sval_opt(args.arg1);
+
+    if(cmd == "led_strip")
+    {
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
+        led_strip_handle_t handle = led_strip.handle()->strip_handle;
+
+        ESP_ERROR_CHECK(led_strip_set_pixel(handle, 0, 5, 5, 5));
+        ESP_ERROR_CHECK(led_strip_refresh(handle));
+#else
+        ESP_LOGW(TAG, "No LED strip for this board");
+        return -1;
+#endif
+    }
+    else
+        return -1;
     
     return 0;
 }
 
 extern "C" esp_err_t cmd_registration_function(void)
 {
+    args.cmd = arg_str1(nullptr, nullptr, "<command>", "led_strip");
     args.arg1 = arg_str0("h", "host", "<host>", "Specify the host uri to connect to");
 
-#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
     void* cursor{};
     const char* name;
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
+    // TODO: Do a while loop with more (all?) device types
     esp_err_t ret = esp_board_device_iterate_name_by_type(
         ESP_BOARD_DEVICE_TYPE_LED_STRIP, &cursor, &name);
 
     if(ret == ESP_OK)
-    {
-        bmgr::dev_led_strip led_strip;
-
         ESP_ERROR_CHECK(led_strip.get(name));
-    }
 #endif
 
     constexpr esp_console_cmd_t c
