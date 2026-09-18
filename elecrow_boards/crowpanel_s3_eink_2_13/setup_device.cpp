@@ -1,15 +1,24 @@
 #include <dev_display_lcd.h>
 
-#include <driver/gpio.h>
-
 #include <esp_lcd_panel_ssd1681.h>
 
 #include <esp_lcd_panel_ops.h>
 #include <esp_lcd_panel_io.h>
 
+#include <driver/gpio.h>
+
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+
+#include <esp_check.h>
+#include <esp_log.h>
+
+static const char* TAG = "crowpanel_s3_eink_2_13";
+
 extern "C" __attribute__((weak)) esp_err_t lcd_panel_factory_entry_t(
     esp_lcd_panel_io_handle_t io,
-    esp_lcd_panel_dev_config_t* panel_config, esp_lcd_panel_handle_t* ret_panel)
+    const esp_lcd_panel_dev_config_t* panel_config,
+    esp_lcd_panel_handle_t* panel_handle)
 {
     esp_lcd_ssd1681_config_t epaper_ssd1681_config
     {
@@ -26,7 +35,25 @@ extern "C" __attribute__((weak)) esp_err_t lcd_panel_factory_entry_t(
 
     cfg.vendor_config = &epaper_ssd1681_config;
 
-    // Seems to work but memory gets corrupted somehow
-    return esp_lcd_new_panel_ssd1681(io, &cfg, ret_panel);
+    ESP_RETURN_ON_ERROR(
+        esp_lcd_new_panel_ssd1681(io, &cfg, panel_handle),
+        TAG, "Could not create ssd1681");
+
+    ESP_RETURN_ON_ERROR(esp_lcd_panel_reset(*panel_handle),
+        TAG, "Could not reset");
+
+    ESP_LOGD(TAG, "Init");
+    ESP_RETURN_ON_ERROR(
+        esp_lcd_panel_init(*panel_handle),
+        TAG, "Could not init");
+
+    vTaskDelay(100 / portTICK_PERIOD_MS);
+
+    ESP_LOGI(TAG, "Turning e-Paper display on...");
+    ESP_RETURN_ON_ERROR(
+        esp_lcd_panel_disp_on_off(*panel_handle, true),
+        TAG, "Could not turn on");
+
+    return ESP_OK;
     //return ESP_FAIL;
 }
