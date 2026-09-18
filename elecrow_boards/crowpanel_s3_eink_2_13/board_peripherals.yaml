@@ -128,3 +128,25 @@ peripherals:
 
           # @deprecated, same meaning as allow_pd
           backup_before_sleep: 0
+
+  # https://www.elecrow.com/crowpanel-esp32-2-13-e-paper-hmi-display-with-122-250-resolution-black-white-color-driven-by-spi-interface.html
+  # https://components.espressif.com/components/cleishm/idfxx_epaper_ssd1680/
+  - name: spi_master
+    type: spi
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+
+        # Standard SPI pins (union fields - use either dataX_io_num or traditional names)
+        mosi_io_num: 11                     # [IO] MOSI pin
+        miso_io_num: -1                     # [IO] MISO pin
+        sclk_io_num: 12                     # [IO] SCLK pin
+
+        # Data IO default level (default: false)
+        data_io_default_level: false
+
+        # Flags (default: 0)
+        flags: 0
+
+        # Interrupt flags (default: 0)
+        intr_flags: 0

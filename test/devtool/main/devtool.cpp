@@ -29,8 +29,8 @@ extern "C" void app_main(void)
     ESP_ERROR_CHECK(ret);
 
 #ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
-    embr_lvgl_init();
-    lvgl_hello();
+    if(embr_lvgl_init() == ESP_OK)
+        lvgl_hello();
 #endif
 
     ESP_ERROR_CHECK(console_cmd_init());

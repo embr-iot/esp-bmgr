@@ -10,6 +10,8 @@
 
 #include <argtable3/argtable3.h>
 
+#include <esp_log.h>
+
 #include <charconv>
 #include <string_view>
 
@@ -21,7 +23,11 @@ using namespace embr;
 
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
 
-static struct
+namespace {
+
+const char* TAG = "embr::bmgr::console";
+
+struct
 {
     struct arg_str* cmd;
     struct arg_str* arg1;
@@ -30,9 +36,9 @@ static struct
 
 }   args;
 
-namespace {
-
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
 bmgr::dev_led_strip led_strip;
+#endif
 
 }
 

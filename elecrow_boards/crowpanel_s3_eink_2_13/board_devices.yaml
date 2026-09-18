@@ -23,26 +23,27 @@ devices:
     peripherals:
       - gpio_name: gpio_menu
 
+  # https://github.com/Elecrow-RD/ESP32_S3-Ink-Screen/blob/135ac7f270367d4f59573a00a5c2b8aa180b10e1/ESP32_S3%20Ink%20Screen%20Information/2.13%20Inch_ESP32_S3/Example%20Code/2.13_refresh_time/EPD_Init.h
   - name: display_lcd          # The name of the device, must be unique
     type: display_lcd          # The type of the device, must be unique
     version: 1.0.0
     sub_type: spi              # The sub type: dsi, spi, rgb, rgb_3wire_spi, parlio, or i80
-    chip: generic_lcd          # [TO_BE_CONFIRMED] LCD chip type (e.g., st77916, st7789, ili9341, gc9a01)
+    chip: ssd1680
     dependencies:
-      espressif/esp_lcd_generic: "*"  # [TO_BE_CONFIRMED] Component dependency for the LCD chip
+      # Super interesting but not lcd_panel compatible
+      #cleishm/idfxx_epaper_ssd1680: ^1.0.0
+      espressif/esp_lcd_ssd1681: ^0.1
     config:
       swap_xy: false
       mirror_y: false
       mirror_x: false
-      x_max: 320                          # [TO_BE_CONFIRMED] Horizontal resolution
-      y_max: 240                          # [TO_BE_CONFIRMED] Vertical resolution
-      invert_color: false                 # Invert color flag (default: false)
+      x_max: 250
+      y_max: 122
       need_reset: true                    # Whether to reset the LCD panel during initialization (default: true)
-      frame_format: RGB565_BE              # Application frame-buffer format; keep consistent with lcd_panel_config data_endian
       # esp_lcd_panel_io_spi_config_t fields for SPI communication
       io_spi_config:
-        cs_gpio_num: -1                   # [IO] GPIO pin for Chip Select (default: -1)
-        dc_gpio_num: -1                   # [IO] GPIO pin for Data/Command (default: -1)
+        cs_gpio_num: 14                   # [IO] GPIO pin for Chip Select (default: -1)
+        dc_gpio_num: 13                   # [IO] GPIO pin for Data/Command (default: -1)
         spi_mode: 0                       # Traditional SPI mode (0~3) (default: 0)
         pclk_hz: 40000000                 # [TO_BE_CONFIRMED] Frequency of pixel clock (default: 40MHz)
         trans_queue_depth: 1              # Size of internal transaction queue (default: 1)
@@ -63,16 +64,8 @@ devices:
 
       # esp_lcd_panel_dev_config_t fields for panel configuration
       lcd_panel_config:
-        reset_gpio_num: -1                # Reset GPIO pin (default: -1); set to SoC pin [IO] when RST is on GPIO
-        rgb_ele_order: LCD_RGB_ELEMENT_ORDER_RGB  # [TO_BE_CONFIRMED] RGB element order (default: RGB)
-        # Valid values:
-        # - LCD_RGB_ELEMENT_ORDER_RGB
-        # - LCD_RGB_ELEMENT_ORDER_BGR
-        data_endian: LCD_RGB_DATA_ENDIAN_BIG      # [TO_BE_CONFIRMED] Verify the selected LCD driver consumes this field; if frame_format is omitted, BMGR may derive RGB565_LE/RGB565_BE from it
-        # Valid values:
-        # - LCD_RGB_DATA_ENDIAN_BIG
-        # - LCD_RGB_DATA_ENDIAN_LITTLE
-        bits_per_pixel: 16                # [TO_BE_CONFIRMED] Bits per pixel (default: 16)
+        #reset_gpio_num: -1                # Reset GPIO pin (default: -1); set to SoC pin [IO] when RST is on GPIO
+        #bits_per_pixel: 16                # [TO_BE_CONFIRMED] Bits per pixel (default: 16)
         flags:
           reset_active_high: false        # Reset pin active level (default: false)
 

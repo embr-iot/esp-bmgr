@@ -5,9 +5,8 @@ dependencies:
   espressif/m5stack_boards: '*'
   adafruit_boards:
     path: ../../../adafruit_boards
-  # Glitching out on menuconfig
-  #elecrow_boards:
-  #  path: ../../../elecrow_boards
+  elecrow_boards:
+    path: ../../../elecrow_boards
   unexpected_maker_boards:
     path: ../../../unexpected_maker_boards
   embr-bmgr-console:
