@@ -64,7 +64,7 @@ devices:
 
       # esp_lcd_panel_dev_config_t fields for panel configuration
       lcd_panel_config:
-        #reset_gpio_num: -1                # Reset GPIO pin (default: -1); set to SoC pin [IO] when RST is on GPIO
+        reset_gpio_num: 10                # 90% sure RES = RESET pin
         #bits_per_pixel: 16                # [TO_BE_CONFIRMED] Bits per pixel (default: 16)
         flags:
           reset_active_high: false        # Reset pin active level (default: false)
