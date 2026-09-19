@@ -2,6 +2,10 @@
 
 #include "embr/bmgr/console.h"
 
+#ifdef CONFIG_ESP_BOARD_DEV_BUTTON_SUPPORT
+#include <embr/bmgr/dev_button.h>
+#endif
+
 #ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
 #include <embr/bmgr/dev_led_strip.h>
 #endif
