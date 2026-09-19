@@ -2,6 +2,8 @@
 
 #include "embr/bmgr/console.h"
 
+#include <embr/bmgr/iterator.h>
+
 #ifdef CONFIG_ESP_BOARD_DEV_BUTTON_SUPPORT
 #include <embr/bmgr/dev_button.h>
 #endif
@@ -134,7 +136,6 @@ static int cmd(int argc, char **argv)
 }
 
 struct perip_iterator {};
-struct device_iterator {};
 
 extern "C" esp_err_t cmd_registration_function(void)
 {
