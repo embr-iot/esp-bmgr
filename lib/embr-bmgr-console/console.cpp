@@ -72,12 +72,11 @@ static int cmd(int argc, char **argv)
 
     std::from_chars_result rc = std::from_chars(arg1.begin(), arg1.end(), int_arg1);
 
-    ESP_RETURN_ON_FALSE(rc.ec == std::errc{}, ESP_ERR_INVALID_ARG,
-        TAG, "Parse error");
-
     if(cmd == "gpio")
     {
 #ifdef CONFIG_ESP_BOARD_PERIPH_GPIO_SUPPORT
+        ESP_RETURN_ON_FALSE(rc.ec == std::errc{}, ESP_ERR_INVALID_ARG,
+            TAG, "Parse error");
 #else
         ESP_LOGW(TAG, "No GPIO configured for this board");
         return -1;
@@ -103,6 +102,9 @@ static int cmd(int argc, char **argv)
         }
         else
         {
+            ESP_RETURN_ON_FALSE(rc.ec == std::errc{}, ESP_ERR_INVALID_ARG,
+                TAG, "Parse error");
+
             rgb_s = arg1;
         }
 
