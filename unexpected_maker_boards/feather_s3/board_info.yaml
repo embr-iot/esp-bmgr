@@ -1,4 +1,4 @@
 board: feather_s3
 chip: esp32s3
-description: feather_s3 board configuration
+description: FeatherS3 board configuration
 manufacturer: Unexpected Maker

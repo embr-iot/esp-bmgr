@@ -60,11 +60,14 @@ static int cmd(int argc, char **argv)
     };
 
     string cmd = args.cmd->sval[0];
-    [[maybe_unused]]
     string arg1 = sval_opt(args.arg1);
     int int_arg1{};
+    string arg2 = sval_opt(args.arg2);
 
     std::from_chars_result rc = std::from_chars(arg1.begin(), arg1.end(), int_arg1);
+
+    ESP_RETURN_ON_FALSE(rc.ec == std::errc{}, ESP_ERR_INVALID_ARG,
+        TAG, "Parse error");
 
     if(cmd == "gpio")
     {
@@ -79,15 +82,49 @@ static int cmd(int argc, char **argv)
 #ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
         led_strip_handle_t handle = led_strip.handle()->strip_handle;
 
-        ESP_ERROR_CHECK(led_strip_set_pixel(handle, int_arg1, 5, 5, 5));
-        ESP_ERROR_CHECK(led_strip_refresh(handle));
+        //ESP_RETURN_ON_FALSE(
+        //    !arg2.empty(), ESP_ERR_INVALID_ARG,
+        //    TAG, "Need 2nd parameter for rgb color");
+
+        unsigned rgb;
+        int idx{};
+        std::string_view rgb_s;
+
+        if(!arg2.empty())
+        {
+            rgb_s = arg2;
+            idx = int_arg1;
+        }
+        else
+        {
+            rgb_s = arg1;
+        }
+
+        // Parse as hex web-color style
+        rc = std::from_chars(rgb_s.begin(), rgb_s.end(), rgb, 16);
+        ESP_RETURN_ON_FALSE(rc.ec == std::errc{}, ESP_ERR_INVALID_ARG,
+            TAG, "Parse error");
+
+        unsigned r = rgb >> 16;
+        unsigned g = (rgb >> 8) & 0xFF;
+        unsigned b = rgb & 0xFF;
+
+        ESP_LOGD(TAG, "Setting r=%u g=%u b=%u", r, g, b);
+
+        ESP_RETURN_ON_ERROR(
+            led_strip_set_pixel(handle, idx, r, g, b), TAG, "Can't set pixel");
+        ESP_RETURN_ON_ERROR(
+            led_strip_refresh(handle), TAG, "Can't refresh");
 #else
         ESP_LOGW(TAG, "No LED strip for this board");
         return -1;
 #endif
     }
     else
+    {
+        ESP_LOGW(TAG, "Unrecognized command: %s", args.cmd->sval[0]);
         return -1;
+    }
     
     return 0;
 }
