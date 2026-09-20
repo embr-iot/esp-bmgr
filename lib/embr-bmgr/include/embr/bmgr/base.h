@@ -51,6 +51,9 @@ public:
 
     Handle* handle() const { return handle_; }
     Config* config() const { return config_; }
+
+    // Purely for convenience
+    const char* name() const { return config_->name; }
 };
 
 }

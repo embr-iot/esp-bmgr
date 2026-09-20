@@ -1,6 +1,7 @@
 #pragma once
 
 #include "constants.h"
+#include "fwd.h"
 
 #include <esp_board_device.h>
 
@@ -81,6 +82,33 @@ public:
     }
 
     const char* operator*() const { return name_; }
+};
+
+// NOT READY YET
+template <const char* type>
+class device_iterator : public detail::device_name_iterator
+{
+    using base_type = detail::device_name_iterator;
+    using this_type = device_name_iterator;
+
+    using base_type::bump;
+    using device_type = dev<type>;
+
+    device_type device_;
+
+public:
+    this_type& operator++()
+    {
+        const char* name;
+        if(bump(type, &name))
+        {
+            device_.get(name);
+        }
+        return *this;
+    }
+
+    const device_type& operator*() const { return device_; }
+    const device_type* operator->() const { return &device_; }
 };
 
 // EXPERIMENTAL

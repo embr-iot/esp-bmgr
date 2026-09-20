@@ -7,7 +7,8 @@
 namespace embr::bmgr {
 
 #ifdef CONFIG_ESP_BOARD_DEV_BUTTON_SUPPORT
-class dev_button : public detail::dev<
+template <>
+class dev<constants::device_type_button> : public detail::dev<
     dev_button_handles_t,
     dev_button_config_t>
 {
@@ -16,8 +17,8 @@ class dev_button : public detail::dev<
         dev_button_config_t>;
 
 public:
-    dev_button() = default;
-    dev_button(const char* name)
+    dev() = default;
+    dev(const char* name)
     {
         ESP_ERROR_CHECK(get(name));
     }
@@ -31,6 +32,7 @@ public:
             event, nullptr, cb, usr_data);
     }
 };
+using dev_button = dev<constants::device_type_button>;
 #else
 using dev_button = detail::unsupported;
 #endif
