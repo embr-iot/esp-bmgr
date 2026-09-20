@@ -111,7 +111,7 @@ devices:
       mirror_x: false
       x_max: 240                          # Horizontal resolution
       y_max: 135                          # Vertical resolution
-      invert_color: false                 # Invert color flag (default: false)
+      invert_color: true
       need_reset: true                    # Whether to reset the LCD panel during initialization (default: true)
       frame_format: RGB565_BE              # Application frame-buffer format; keep consistent with lcd_panel_config data_endian
       # esp_lcd_panel_io_spi_config_t fields for SPI communication
