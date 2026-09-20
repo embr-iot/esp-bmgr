@@ -11,6 +11,8 @@ dependencies:
     path: ../../../unexpected_maker_boards
   embr-bmgr-console:
     path: ../../../lib/embr-bmgr-console
+  embr-bmgr:
+    path: ../../../lib/embr-bmgr
   embr-bmgr-lvgl:
     matches:
       - if: '$CONFIG{ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT} == True'

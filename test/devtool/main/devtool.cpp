@@ -14,6 +14,7 @@
 #include <nvs_flash.h>
 
 void lvgl_hello();
+void buttons_init();
 
 extern "C" void app_main(void)
 {
@@ -29,6 +30,8 @@ extern "C" void app_main(void)
         ret = nvs_flash_init();
     }
     ESP_ERROR_CHECK(ret);
+
+    buttons_init();
 
 #ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
     if(embr_lvgl_init() == ESP_OK)

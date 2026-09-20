@@ -1,49 +1,91 @@
 #pragma once
 
+#include "constants.h"
+
 #include <esp_board_device.h>
-#include <esp_board_manager_defs.h>
+
+#include <optional>
 
 namespace embr::bmgr {
 
-namespace constants {
+namespace detail {
 
-// DEBT: I remember one more thing needs to happen to make these one-and-only-true
-// locations.  Not super important since we aren't actually grabbing their address
-// but for cleanliness give them the single-address treatment anyway
-constexpr char device_type_button[] = ESP_BOARD_DEVICE_TYPE_BUTTON;
-constexpr char device_type_display_lcd[] = ESP_BOARD_DEVICE_TYPE_DISPLAY_LCD;
-constexpr char device_type_led_strip[] = ESP_BOARD_DEVICE_TYPE_LED_STRIP;
+// TBD
+class device_name_iterator
+{
+    void* cursor_;
+
+protected:
+    explicit constexpr device_name_iterator(std::nullopt_t) :
+        cursor_{}
+    {}
+
+    bool bump(const char* type, const char** name)
+    {
+        esp_err_t ret = esp_board_device_iterate_name_by_type(
+            type, &cursor_, name);
+
+        if(ret == ESP_BOARD_ERR_DEVICE_NOT_FOUND) return false;
+
+        // TODO: Log if ret != OK
+
+        return ret == ESP_OK;
+    }
+};
 
 }
 
-// UNTESTED, INCOMPLETE
-template <const char* type_>
+template <const char* type>
 class device_name_iterator
 {
     using this_type = device_name_iterator;
 
-    void* cursor_{};
-    const char* name_{};
-    //const char* type_;
+    void* cursor_;
+    const char* name_;
 
-    // DEBT: Doing this in anticipation of a template-specified type enum
-    // so that we don't have to have a variable for type at all
-    constexpr const char* type() const { return type_; }
+    // true = keep going
+    // false = time to stop
+    bool bump()
+    {
+        esp_err_t ret = esp_board_device_iterate_name_by_type(
+            type, &cursor_, &name_);
+
+        if(ret == ESP_BOARD_ERR_DEVICE_NOT_FOUND) return false;
+
+        // TODO: Log if ret != OK
+
+        return ret == ESP_OK;
+    }
+
+    constexpr device_name_iterator(std::nullopt_t) :
+        cursor_{}, name_{}
+    {}
 
 public:
-    /*
-    constexpr device_name_iterator(const char* type) :
-        type_{type}
-    {}  */
+    device_name_iterator() : cursor_{} { bump(); }
+    device_name_iterator(const this_type&) = default;
+
+    bool operator==(const this_type& compare_to) const
+    {
+        return name_ == compare_to.name_;
+    }
+
+    static constexpr this_type null{ std::nullopt };
 
     this_type& operator++()
     {
-        ESP_ERROR_CHECK_WITHOUT_ABORT(esp_board_device_iterate_name_by_type(
-            type_, &cursor_, &name_));
+        if(!bump()) name_ = nullptr;
         return *this;
     }
 
-    operator const char*() const { return name_; }
+    this_type operator++(int)
+    {
+        this_type copied(*this);
+        if(!bump()) name_ = nullptr;
+        return copied;
+    }
+
+    const char* operator*() const { return name_; }
 };
 
 // EXPERIMENTAL

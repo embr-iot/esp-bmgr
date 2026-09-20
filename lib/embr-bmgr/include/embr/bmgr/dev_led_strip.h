@@ -19,6 +19,11 @@ class dev_led_strip : public detail::dev<
     dev_led_strip_config_t>
 {
 public:
+    dev_led_strip() = default;
+    dev_led_strip(const char* name)
+    {
+        ESP_ERROR_CHECK(get(name));
+    }
 };
 #else
 using dev_led_strip = detail::unsupported;
