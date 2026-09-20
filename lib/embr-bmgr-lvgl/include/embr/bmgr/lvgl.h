@@ -3,7 +3,11 @@
 #include <embr/platform/freertos/mutex.h>
 #include <embr/thunk.h>
 
+#if __has_include(<esp_lvgl_port.h>) == false
+#else
 #include <esp_lvgl_port.h>
+
+#define EMBR_BMGR_LVGL 1
 
 #include <esp_err.h>
 
@@ -39,4 +43,5 @@ estd::errc async_call(F&& f)
 }
 
 }
-#endif
+#endif  // CONFIG_EMBR_LVGL_THUNK
+#endif  // has_include

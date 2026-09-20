@@ -17,6 +17,13 @@ struct dev_traits
 
 namespace detail {
 
+struct unsupported
+{
+    static constexpr bool supported = false;
+
+    esp_err_t get(const char*) { return ESP_ERR_NOT_SUPPORTED; }
+};
+
 template <class Handle, class Config>
 class dev
 {
@@ -27,6 +34,8 @@ protected:
     Config* config_;
 
 public:
+    static constexpr bool supported = true;
+
     esp_err_t get(const char* name)
     {
         ESP_RETURN_ON_ERROR(

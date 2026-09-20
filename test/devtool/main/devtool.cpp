@@ -17,6 +17,8 @@ void lvgl_hello();
 
 extern "C" void app_main(void)
 {
+    esp_board_manager_print_board_info();
+
     ESP_ERROR_CHECK(esp_board_manager_init());
 
     ESP_ERROR_CHECK(esp_event_loop_create_default());

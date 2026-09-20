@@ -13,12 +13,16 @@ struct dev_led_strip_traits :
     static constexpr const char type[] = ESP_BOARD_DEVICE_TYPE_LED_STRIP;
 };
 
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
 class dev_led_strip : public detail::dev<
     dev_led_strip_handles_t,
     dev_led_strip_config_t>
 {
 public:
 };
+#else
+using dev_led_strip = detail::unsupported;
+#endif
 
 }
 
