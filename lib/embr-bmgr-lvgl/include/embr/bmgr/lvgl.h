@@ -42,6 +42,13 @@ estd::errc async_call(F&& f)
     return {};
 }
 
+// DEBT: Needed due to https://github.com/malachi-iot/embr/issues/46
+template <class... Args>
+estd::errc async_call(void (*f)(Args...), Args&&...args)
+{
+    return async_call([f, ...args = std::forward<Args>(args)] { f(args...); });
+}
+
 }
 #endif  // CONFIG_EMBR_LVGL_THUNK
 #endif  // has_include

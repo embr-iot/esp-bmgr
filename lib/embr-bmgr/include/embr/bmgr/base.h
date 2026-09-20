@@ -5,6 +5,8 @@
 
 #include <esp_check.h>
 
+#include <optional>
+
 namespace embr::bmgr {
 
 // EXPERIMENTAL
@@ -34,6 +36,9 @@ protected:
     Config* config_;
 
 public:
+    dev() = default;
+    constexpr dev(std::nullopt_t) : handle_{} {}
+
     static constexpr bool supported = true;
 
     esp_err_t get(const char* name)

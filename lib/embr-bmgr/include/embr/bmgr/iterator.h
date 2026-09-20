@@ -71,7 +71,7 @@ public:
         return name_ == compare_to.name_;
     }
 
-    static constexpr this_type null{ std::nullopt };
+    static constexpr this_type end{ std::nullopt };
 
     this_type& operator++()
     {
@@ -110,11 +110,17 @@ class device_iterator : public detail::device_name_iterator
         }
     }
 
+    device_iterator(std::nullopt_t) :
+        base_type{std::nullopt}
+    {}
+
 public:
     device_iterator() : base_type{std::nullopt}
     {
         bump();
     }
+
+    static constexpr this_type end{ std::nullopt };
 
     this_type& operator++()
     {
