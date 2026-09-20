@@ -16,10 +16,10 @@ void lvgl_hello()
 
     ESP_LOGI(TAG, "lvgl_hello: screen=%p", screen);
 
-    lv_obj_set_style_bg_color(screen, lv_color_hex(0x003a57), 0);
+    lv_obj_set_style_bg_color(screen, lv_color_hex(0x008080), 0);
     lv_obj_set_style_text_color(screen, lv_color_hex(0xffffff), 0);
 
-    ESP_LOGI(TAG, "lvgl_hello: phase 1");
+    ESP_LOGD(TAG, "lvgl_hello: phase 1");
 
     lv_obj_t* label = lv_label_create(screen);
     lv_obj_set_align(label, LV_ALIGN_CENTER);

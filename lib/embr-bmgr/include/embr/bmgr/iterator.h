@@ -49,6 +49,11 @@ class device_name_iterator : public detail::device_name_iterator
 
     const char* name_;
 
+    void bump()
+    {
+        if(!bump(type, &name_)) name_ = nullptr;
+    }
+
     constexpr device_name_iterator(std::nullopt_t) :
         base_type(std::nullopt),
         name_{}
@@ -57,7 +62,7 @@ class device_name_iterator : public detail::device_name_iterator
 public:
     device_name_iterator() : base_type{std::nullopt}
     {
-        bump(type, &name_);
+        bump();
     }
     device_name_iterator(const this_type&) = default;
 
@@ -70,14 +75,14 @@ public:
 
     this_type& operator++()
     {
-        if(!bump(type, &name_)) name_ = nullptr;
+        bump();
         return *this;
     }
 
     this_type operator++(int)
     {
         this_type copied(*this);
-        if(!bump(type, &name_)) name_ = nullptr;
+        bump();
         return copied;
     }
 
@@ -96,15 +101,33 @@ class device_iterator : public detail::device_name_iterator
 
     device_type device_;
 
-public:
-    this_type& operator++()
+    void bump()
     {
         const char* name;
         if(bump(type, &name))
         {
             device_.get(name);
         }
+    }
+
+public:
+    device_iterator() : base_type{std::nullopt}
+    {
+        bump();
+    }
+
+    this_type& operator++()
+    {
+        bump();
         return *this;
+    }
+
+    this_type operator++(int)
+    {
+        this_type copied(*this);
+
+        bump();
+        return copied;
     }
 
     const device_type& operator*() const { return device_; }
