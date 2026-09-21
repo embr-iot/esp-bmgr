@@ -1,8 +1,22 @@
 peripherals:
-  - name: gpio
+  - name: adc_ambient_light
+    type: adc
+    # 21SEP26 DEBT: I think continuous may be more interesting for ambient light sensor
+    role: oneshot
+    config:
+      unit_id: ADC_UNIT_1
+      channel_id: 3
+
+  - name: adc_vbat
+    type: adc
+    role: oneshot
+    config:
+      unit_id: ADC_UNIT_1
+      channel_id: 1
+
+  - name: gpio0
     type: gpio
     config:
-      # GPIO pin number (required, no default - must be >= 0)
       pin: 0                   # [IO] GPIO pin number
 
       # GPIO mode (default: GPIO_MODE_INPUT)
@@ -39,6 +53,12 @@ peripherals:
     config:
       pin: 13
       mode: GPIO_MODE_OUTPUT
+
+  - name: gpio_vbus
+    type: gpio
+    config:
+      pin: 34
+      mode: GPIO_MODE_INPUT
 
   - name: gpio_ldo2
     type: gpio

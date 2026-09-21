@@ -44,6 +44,12 @@ peripherals:
       mode: GPIO_MODE_OUTPUT
       default_level: 1
 
+  - name: gpio_vbus
+    type: gpio
+    config:
+      pin: 16
+      mode: GPIO_MODE_INPUT
+
   - name: i2s_audio_out
     type: i2s
     role: master

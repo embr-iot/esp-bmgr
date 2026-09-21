@@ -31,7 +31,7 @@ devices:
         press_repeat_done: false   # Enable press repeat done event (default: false)
         press_end: false           # Enable press end event (default: false)
     peripherals:
-      - name: gpio                 # GPIO peripheral name
+      - name: gpio0                # GPIO peripheral name
 
 
   - name: led_strip
