@@ -64,6 +64,11 @@ public:
 
     // Purely for convenience
     const char* name() const { return config_->name; }
+
+    constexpr bool operator==(const dev& compare_to) const
+    {
+        return handle_ == compare_to.handle_;
+    }
 };
 
 }

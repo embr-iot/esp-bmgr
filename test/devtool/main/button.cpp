@@ -16,9 +16,9 @@ namespace {
 
 const char* TAG = "embr::bmgr::devtool";
 
-// Need to init as nullopt because at the init point here bmgr overall init hasn't yet
+// Need to = begin() later because at startup time bmgr overall init hasn't yet
 // happened
-led_strip_iterator led_strip(std::nullopt);
+led_strip_iterator led_strip;
 
 #if EMBR_BMGR_LVGL
 void down()
@@ -79,15 +79,14 @@ void callback(void* arg, void* usr_data)
 void buttons_init()
 {
 #ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
-    // DEBT: This is not a good way to pseudo-lazy-init things, but it is working
-    ++led_strip;
-    assert(led_strip != led_strip_iterator::end);
+    led_strip = led_strip_iterator::begin();
+    assert(led_strip != led_strip_iterator::end());
     ESP_LOGD(TAG, "button_init: using led_strip '%s'", led_strip->name());
 #endif
 
     using iterator = bmgr::device_name_iterator<bmgr::constants::device_type_button>;
 
-    for(iterator it; it != iterator::end; ++it)
+    for(iterator it; it != iterator::end(); ++it)
     {
         if constexpr(bmgr::dev_button::supported)
         {
