@@ -40,6 +40,12 @@ peripherals:
       pin: 13
       mode: GPIO_MODE_OUTPUT
 
+  - name: gpio_ldo2
+    type: gpio
+    config:
+      pin: 39
+      mode: GPIO_MODE_OUTPUT
+
   - name: i2c_master
     type: i2c
     config:
@@ -62,10 +68,8 @@ peripherals:
 
       # I2C pins configuration
       pins:
-        # SDA pin (default: -1, not set)
-        sda: -1                     # [IO] SDA pin
-        # SCL pin (default: -1, not set)
-        scl: -1                     # [IO] SCL pin
+        sda: 8                     # [IO] SDA pin
+        scl: 9                     # [IO] SCL pin
 
       # Enable internal pullup resistors (default: true)
       enable_internal_pullup: true
