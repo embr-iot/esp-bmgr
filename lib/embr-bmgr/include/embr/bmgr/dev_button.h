@@ -17,6 +17,8 @@ class dev<constants::device_type_button> : public detail::dev<
         dev_button_config_t>;
 
 public:
+    static constexpr const char* type = constants::device_type_button;
+
     dev() = default;
     dev(const char* name)
     {

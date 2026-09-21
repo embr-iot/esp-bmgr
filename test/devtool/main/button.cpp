@@ -1,15 +1,22 @@
 #include <embr/bmgr/dev_button.h>
+#include <embr/bmgr/dev_led_strip.h>
 #include <embr/bmgr/iterator.h>
 
+#ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
 #include <embr/bmgr/lvgl.h>
+#endif
 
 #include <esp_log.h>
 
 using namespace embr;
 
+using led_strip_iterator = bmgr::device_iterator<bmgr::constants::device_type_led_strip>;
+
 namespace {
 
 const char* TAG = "embr::bmgr::devtool";
+
+led_strip_iterator led_strip;
 
 #if EMBR_BMGR_LVGL
 void down()
@@ -35,23 +42,28 @@ void callback(void* arg, void* usr_data)
 
     button_event_t event = iot_button_get_event(button);
 
-    ESP_LOGI(TAG, "callback: %s", name);
+    ESP_LOGI(TAG, "callback: %s (%s)", name, iot_button_get_event_str(event));
 
-#if EMBR_BMGR_LVGL
+#ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
+#endif
+
     switch(event)
     {
         case BUTTON_PRESS_DOWN:
+#if EMBR_BMGR_LVGL
             lvgl::async_call(down);
+#endif
             break;
 
         case BUTTON_PRESS_UP:
+#if EMBR_BMGR_LVGL
             lvgl::async_call(up);
+#endif
             break;
 
         default:
             abort();
     }
-#endif
 }
 
 }

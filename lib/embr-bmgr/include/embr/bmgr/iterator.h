@@ -94,7 +94,7 @@ template <const char* type>
 class device_iterator : public detail::device_name_iterator
 {
     using base_type = detail::device_name_iterator;
-    using this_type = device_name_iterator;
+    using this_type = device_iterator;
 
     using base_type::bump;
     using device_type = dev<type>;

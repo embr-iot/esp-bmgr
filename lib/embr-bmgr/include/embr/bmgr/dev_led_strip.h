@@ -1,9 +1,11 @@
 #pragma once
 
 #include "base.h"
+#include "constants.h"
 
 namespace embr::bmgr {
 
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
 // EXPERIMENTAL
 struct dev_led_strip_traits :
     dev_traits<
@@ -13,18 +15,21 @@ struct dev_led_strip_traits :
     static constexpr const char type[] = ESP_BOARD_DEVICE_TYPE_LED_STRIP;
 };
 
-#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
-class dev_led_strip : public detail::dev<
+template <>
+class dev<constants::device_type_led_strip> : public detail::dev<
     dev_led_strip_handles_t,
     dev_led_strip_config_t>
 {
 public:
-    dev_led_strip() = default;
-    dev_led_strip(const char* name)
+    static constexpr const char* type = constants::device_type_led_strip;
+
+    dev() = default;
+    dev(const char* name)
     {
         ESP_ERROR_CHECK(get(name));
     }
 };
+using dev_led_strip = dev<constants::device_type_led_strip>;
 #else
 using dev_led_strip = detail::unsupported;
 #endif

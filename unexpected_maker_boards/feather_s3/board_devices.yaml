@@ -1,5 +1,5 @@
 devices:
-  - name: gpio_button_0            # The name of the device, must be unique
+  - name: button_boot              # The name of the device, must be unique
     type: button                   # The type of the device
     sub_type: gpio                 # Button sub type: "gpio", "adc_single", or "adc_multi"
     config:

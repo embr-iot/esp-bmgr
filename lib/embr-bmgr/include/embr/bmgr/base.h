@@ -17,6 +17,10 @@ struct dev_traits
     using config_type = Config;
 };
 
+// EXPERIMENTAL
+template <const char* type>
+struct dev_traits2;
+
 namespace detail {
 
 struct unsupported
@@ -32,14 +36,15 @@ class dev
     static constexpr const char* TAG = "embr::bmgr";
 
 protected:
-    Handle* handle_;
-    Config* config_;
+    Handle* handle_{};
+    Config* config_{};
 
 public:
     dev() = default;
-    constexpr dev(std::nullopt_t) : handle_{} {}
 
     static constexpr bool supported = true;
+
+    bool is_valid() const { return handle_ != nullptr; }
 
     esp_err_t get(const char* name)
     {
