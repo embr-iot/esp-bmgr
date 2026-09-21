@@ -16,7 +16,7 @@ namespace {
 
 const char* TAG = "embr::bmgr::devtool";
 
-led_strip_iterator led_strip;
+led_strip_iterator led_strip(std::nullopt);
 
 #if EMBR_BMGR_LVGL
 void down()
@@ -44,7 +44,8 @@ void callback(void* arg, void* usr_data)
 
     ESP_LOGI(TAG, "callback: %s (%s)", name, iot_button_get_event_str(event));
 
-#ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
+    assert(led_strip != led_strip_iterator::end);
 #endif
 
     switch(event)
@@ -53,11 +54,20 @@ void callback(void* arg, void* usr_data)
 #if EMBR_BMGR_LVGL
             lvgl::async_call(down);
 #endif
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
+            led_strip->set_pixel(0, 0, 255, 0);
+            led_strip->refresh();
+#endif
+
             break;
 
         case BUTTON_PRESS_UP:
 #if EMBR_BMGR_LVGL
             lvgl::async_call(up);
+#endif
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
+            led_strip->set_pixel(0, 0, 0, 0);
+            led_strip->refresh();
 #endif
             break;
 
@@ -70,6 +80,11 @@ void callback(void* arg, void* usr_data)
 
 void buttons_init()
 {
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
+    // DEBT: This is not a good way to pseudo-lazy-init things, but it is working
+    ++led_strip;
+#endif
+
     using iterator = bmgr::device_name_iterator<bmgr::constants::device_type_button>;
 
     for(iterator it; it != iterator::end; ++it)

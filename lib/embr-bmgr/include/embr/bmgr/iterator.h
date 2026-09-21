@@ -54,13 +54,13 @@ class device_name_iterator : public detail::device_name_iterator
         if(!bump(type, &name_)) name_ = nullptr;
     }
 
-    constexpr device_name_iterator(std::nullopt_t) :
+public:
+    explicit constexpr device_name_iterator(std::nullopt_t) :
         base_type(std::nullopt),
         name_{}
     {}
 
-public:
-    device_name_iterator() : base_type{std::nullopt}
+    explicit device_name_iterator() : base_type{std::nullopt}
     {
         bump();
     }
@@ -110,14 +110,19 @@ class device_iterator : public detail::device_name_iterator
         }
     }
 
-    device_iterator(std::nullopt_t) :
+public:
+    explicit constexpr device_iterator(std::nullopt_t) :
         base_type{std::nullopt}
     {}
 
-public:
-    device_iterator() : base_type{std::nullopt}
+    explicit device_iterator() : base_type{std::nullopt}
     {
         bump();
+    }
+
+    bool operator==(const this_type& compare_to) const
+    {
+        return device_.handle() == compare_to.device_.handle();
     }
 
     static constexpr this_type end{ std::nullopt };

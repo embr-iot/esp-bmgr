@@ -40,7 +40,7 @@ protected:
     Config* config_{};
 
 public:
-    dev() = default;
+    constexpr dev() = default;
 
     static constexpr bool supported = true;
 
