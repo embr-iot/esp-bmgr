@@ -16,6 +16,8 @@ namespace {
 
 const char* TAG = "embr::bmgr::devtool";
 
+// Need to init as nullopt because at the init point here bmgr overall init hasn't yet
+// happened
 led_strip_iterator led_strip(std::nullopt);
 
 #if EMBR_BMGR_LVGL
@@ -43,10 +45,6 @@ void callback(void* arg, void* usr_data)
     button_event_t event = iot_button_get_event(button);
 
     ESP_LOGI(TAG, "callback: %s (%s)", name, iot_button_get_event_str(event));
-
-#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
-    assert(led_strip != led_strip_iterator::end);
-#endif
 
     switch(event)
     {
@@ -83,6 +81,8 @@ void buttons_init()
 #ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
     // DEBT: This is not a good way to pseudo-lazy-init things, but it is working
     ++led_strip;
+    assert(led_strip != led_strip_iterator::end);
+    ESP_LOGD(TAG, "button_init: using led_strip '%s'", led_strip->name());
 #endif
 
     using iterator = bmgr::device_name_iterator<bmgr::constants::device_type_button>;
