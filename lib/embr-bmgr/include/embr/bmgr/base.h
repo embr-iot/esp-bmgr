@@ -1,5 +1,7 @@
 #pragma once
 
+#include "fwd.h"
+
 #include <esp_board_manager.h>
 #include <esp_board_manager_includes.h>
 

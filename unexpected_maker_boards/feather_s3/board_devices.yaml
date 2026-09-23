@@ -33,12 +33,19 @@ devices:
     peripherals:
       - name: gpio0                # GPIO peripheral name
 
+  - name: ldo2_power
+    type: power_ctrl
+    sub_type: gpio
+    peripherals:
+      - gpio_name: gpio_ldo2
+        active_level: 1
 
   - name: led_strip
     type: led_strip                      # The type of the device, must be led_strip
     chip: ws2812                         # LED strip chip/model name
     sub_type: rmt                        # The sub type: rmt or spi
     version: 1.0.0
+    power_ctrl_device: ldo2_power
     config:
       strip_gpio_num: 40                 # [IO] GPIO used to output LED strip data signal
       max_leds: 1                        # Number of LEDs in the strip
