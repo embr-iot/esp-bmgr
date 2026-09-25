@@ -92,10 +92,10 @@ devices:
       # need 1.3 or higher to get shared bus ability
       # May need to consider alternative like
       # https://github.com/npwh/esp-battery-max17048
-      #espressif/i2c_bus: "^1.3"
-      espressif/i2c_bus: "1.1.*"
+      espressif/i2c_bus: "~1.5"
+      #espressif/i2c_bus: "1.1.*"
       espressif/max17048:
-        version: "^0.1.2"
+        version: "^0.2.0"
 
   - name: display_lcd          # The name of the device, must be unique
     type: display_lcd          # The type of the device, must be unique

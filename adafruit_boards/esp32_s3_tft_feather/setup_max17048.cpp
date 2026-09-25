@@ -12,6 +12,8 @@
 
 #include <esp_log.h>
 
+#pragma GCC diagnostic ignored "-Wmissing-field-initializers"
+
 // We may or may not be able to do our thing, depends on
 // https://github.com/espressif/esp-iot-solution/discussions/494
 // Opened up issue
@@ -19,6 +21,7 @@
 
 static const char* TAG = "esp32_s3_tft_feather";
 
+// Not well tested, but does start up without incident
 static int max17048_init(void* cfg, int cfg_size, void** device_handle)
 {
     ESP_LOGV(TAG, "max17048_init: entry");
@@ -30,17 +33,28 @@ static int max17048_init(void* cfg, int cfg_size, void** device_handle)
     // Never expect anything other than one i2c bus
     assert(config->peripheral_count == 1);
 
-    return 0;   // DEBT: Faking out success, we're not ready yet anyway
-
-    // FIX: Obviously this isn't ready yet.  Waiting on further #494
-    // R&D from above
-
-    [[maybe_unused]]
     esp_err_t err = esp_board_manager_get_periph_config(
         config->peripheral_name,
         reinterpret_cast<void**>(&i2c_config));
 
-    i2c_bus_handle_t i2c_bus = nullptr;
+    if(err != ESP_OK)
+    {
+        ESP_LOGW(TAG, "Could not retrieve config");
+        return -1;
+    }
+
+    constexpr i2c_config_t config2
+    {
+        .mode = I2C_MODE_MASTER,
+        .master
+        {
+            .clk_speed = 400000,
+        },
+    };
+
+    // 24SEP26 MB DEBT: Don't hardcode I2C bus# here
+    //i2c_bus_handle_t i2c_bus = i2c_bus_create((i2c_port_t)i2c_config->i2c_port, &config2);
+    i2c_bus_handle_t i2c_bus = i2c_bus_create(I2C_NUM_0, &config2);
 
     max17048_handle_t handle = max17048_create(
         i2c_bus,
