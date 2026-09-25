@@ -90,6 +90,7 @@ devices:
         version: "^0.2.0"
       # EXPERIMENTAL
       embr-bmgr:
+        # 25SEP26 - On consumption from a remote client, totally loses its mind
         #override_path: ${BOARD_PATH}/../../lib/embr-bmgr
         git: git@github.com:embr-iot/esp-bmgr
         path: lib/embr-bmgr

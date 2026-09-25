@@ -14,10 +14,13 @@
 
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
 
-// We may or may not be able to do our thing, depends on
+// Relevant topics:
 // https://github.com/espressif/esp-iot-solution/discussions/494
-// Opened up issue
 // https://github.com/espressif/esp-iot-solution/issues/784
+
+// Also, interesting thoughts for device abstraction (definitely a rabbit hole):
+// https://avsystem.com/blog/iot/ipso-smart-objects
+// https://docs.zephyrproject.org/latest/doxygen/html/group__lwm2m__api
 
 static const char* TAG = "esp32_s3_tft_feather";
 
