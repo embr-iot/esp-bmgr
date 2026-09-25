@@ -90,7 +90,10 @@ devices:
         version: "^0.2.0"
       # EXPERIMENTAL
       embr-bmgr:
-        override_path: ${BOARD_PATH}/../../lib/embr-bmgr
+        #override_path: ${BOARD_PATH}/../../lib/embr-bmgr
+        git: git@github.com:embr-iot/esp-bmgr
+        path: lib/embr-bmgr
+        version: dev
 
   - name: display_lcd          # The name of the device, must be unique
     type: display_lcd          # The type of the device, must be unique
