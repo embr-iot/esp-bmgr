@@ -2,6 +2,9 @@
 #include <embr/bmgr/dev_led_strip.h>
 #include <embr/bmgr/iterator.h>
 
+// EXPERIMENTAL
+#include <embr/bmgr/dev/ledc_ctrl.h>
+
 #ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
 #include <embr/bmgr/lvgl.h>
 #endif
@@ -18,7 +21,7 @@ const char* TAG = "embr::bmgr::devtool";
 
 // Need to = begin() later because at startup time bmgr overall init hasn't yet
 // happened
-led_strip_iterator led_strip;
+[[maybe_unused]] led_strip_iterator led_strip;
 
 #if EMBR_BMGR_LVGL
 void down()

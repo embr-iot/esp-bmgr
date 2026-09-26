@@ -44,10 +44,12 @@ public:
         return led_strip_refresh(handle_->strip_handle);
     }
 };
-using dev_led_strip = dev<constants::device_type_led_strip>;
 #else
-using dev_led_strip = detail::unsupported;
+template <>
+class dev<constants::device_type_led_strip> : public detail::unsupported {};
 #endif
+
+using dev_led_strip = dev<constants::device_type_led_strip>;
 
 }
 

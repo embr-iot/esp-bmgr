@@ -34,9 +34,11 @@ public:
             event, nullptr, cb, usr_data);
     }
 };
-using dev_button = dev<constants::device_type_button>;
 #else
-using dev_button = detail::unsupported;
+template <>
+class dev<constants::device_type_button> : public detail::unsupported {};
 #endif
+
+using dev_button = dev<constants::device_type_button>;
 
 }

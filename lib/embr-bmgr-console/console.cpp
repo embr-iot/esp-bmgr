@@ -145,9 +145,9 @@ extern "C" esp_err_t cmd_registration_function(void)
     args.arg1 = arg_str0(nullptr, nullptr, "arg1", "numeric indicator for command (gpio# or strip led#)");
     args.arg2 = arg_str0(nullptr, nullptr, "arg2", "tbd");
 
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
     void* cursor{};
     const char* name;
-#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
     // TODO: Do a while loop with more (all?) device types
     esp_err_t ret = esp_board_device_iterate_name_by_type(
         ESP_BOARD_DEVICE_TYPE_LED_STRIP, &cursor, &name);
