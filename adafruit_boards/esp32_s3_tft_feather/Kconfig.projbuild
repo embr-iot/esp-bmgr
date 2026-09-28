@@ -1,0 +1,7 @@
+menu "embr::bmgr: Adafruit S3 TFT Feather"
+
+# EXPERIMENTAL
+# Consider putting bool configs to reveal st7789, max17048, etc.  I can't help
+# but think that already exists elsewhere
+
+endmenu
