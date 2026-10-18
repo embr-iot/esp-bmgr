@@ -1,0 +1,44 @@
+# https://lilygo.cc/en-us/products/t-circle-s3
+# https://github.com/Xinyuan-LilyGO/T-Circle-S3/blob/arduino-esp32-libs_V2.0.14/libraries/Mylibrary/pin_config.h
+
+peripherals:
+  - name: gpio_boot
+    type: gpio
+    config:
+      pin: 0                   # [IO] GPIO pin number
+      mode: "GPIO_MODE_INPUT"
+
+  - name: gpio_lcd_bl
+    type: gpio
+    config:
+      pin: 18
+      mode: GPIO_MODE_OUTPUT
+
+  - name: i2s_audio_out
+    type: i2s
+    role: master
+    format: std-out
+
+    config:
+      port: 0
+      sample_rate_hz: 48000
+      clk_src: "I2S_CLK_SRC_DEFAULT"
+      mclk_multiple: 256
+      data_bit_width: 16
+      slot_mode: "I2S_SLOT_MODE_STEREO"
+      slot_mask: "I2S_STD_SLOT_BOTH"
+      ws_width: 16
+
+      pins:
+        bclk: 5
+        ws: 4     # DEBT: Presumably same as LRCLK, not sure
+        dout: 6
+
+  - name: spi_master
+    type: spi
+    config:
+      # SPI bus configuration
+      spi_bus_config:
+        #spi_port: SPI2_HOST
+        mosi_io_num: 17                     # [IO] MOSI pin
+        sclk_io_num: 15                     # [IO] SCLK pin

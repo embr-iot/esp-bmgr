@@ -1,0 +1,4 @@
+board: t_circle_s3
+chip: esp32s3
+description: T-Circle S3
+manufacturer: LILYGO

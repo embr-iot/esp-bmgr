@@ -1,0 +1,1 @@
+See also https://github.com/Xinyuan-LilyGO/lilygo_device_driver for Lilygo's own BSP approach

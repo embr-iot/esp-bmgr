@@ -1,0 +1,30 @@
+devices:
+  - name: button_boot
+    type: button
+    sub_type: gpio
+    peripherals:
+      - name: gpio_boot
+
+  - name: lcd_bl
+    type: gpio_ctrl
+    config:
+      active_level: 1
+      default_level: 0
+    peripherals:
+      - gpio_name: gpio_lcd_bl
+
+  - name: display_lcd          # The name of the device, must be unique
+    type: display_lcd          # The type of the device, must be unique
+    version: 1.0.0
+    sub_type: spi
+    chip: gc9d01
+    dependencies:
+      espressif/esp_lcd_gc9d01: "~2.0"
+    depends_on:
+      - lcd_bl
+    config:
+      x_max: 160
+      y_max: 160
+      io_spi_config:
+        cs_gpio_num: 13                   # [IO] GPIO pin for Chip Select (default: -1)
+        dc_gpio_num: 16                   # [IO] GPIO pin for Data/Command (default: -1)
