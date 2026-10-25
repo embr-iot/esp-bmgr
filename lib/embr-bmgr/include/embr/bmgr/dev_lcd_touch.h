@@ -18,6 +18,8 @@ class dev<constants::device_type_lcd_touch> : public detail::dev<
         void>;
 
 public:
+    static constexpr const char* type = constants::device_type_lcd_touch;
+
     esp_lcd_touch_handle_t touch_handle() const
     {
         return base_type::handle_->touch_handle;

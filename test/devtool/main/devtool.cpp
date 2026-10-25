@@ -33,7 +33,9 @@ extern "C" void app_main(void)
     }
     ESP_ERROR_CHECK(ret);
 
+#ifdef CONFIG_ESP_BOARD_DEV_BUTTON_SUPPORT
     buttons_init();
+#endif
 
 #ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
     if(embr_lvgl_init() == ESP_OK)

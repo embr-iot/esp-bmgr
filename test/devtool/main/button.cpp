@@ -2,6 +2,8 @@
 #include <embr/bmgr/dev_led_strip.h>
 #include <embr/bmgr/iterator.h>
 
+#ifdef CONFIG_ESP_BOARD_DEV_BUTTON_SUPPORT
+
 // EXPERIMENTAL
 #include <embr/bmgr/dev/ledc_ctrl.h>
 
@@ -102,3 +104,5 @@ void buttons_init()
             ESP_LOGI(TAG, "Button: %s", *it);
     }
 }
+
+#endif // CONFIG_ESP_BOARD_DEV_BUTTON_SUPPORT
