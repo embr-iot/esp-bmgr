@@ -26,7 +26,7 @@ inline bool is_i2s(const dev<constants::device_type_audio_codec>& device)
     return device.config()->data_if_type == DEV_AUDIO_CODEC_DATA_IF_TYPE_I2S;
 }
 
-inline esp_err_t get_perip_handle(const dev<constants::device_type_audio_codec>& device,
+inline esp_err_t get_periph_handle(const dev<constants::device_type_audio_codec>& device,
     i2s_chan_handle_t* handle)
 {
     return esp_board_manager_get_periph_handle(
