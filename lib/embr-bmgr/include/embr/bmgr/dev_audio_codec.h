@@ -41,12 +41,65 @@ public:
     {
         return esp_codec_dev_close(handle_->codec_dev);
     }
+
+    esp_err_t out_vol(float v) const
+    {
+        return esp_codec_dev_set_out_vol(handle_->codec_dev, v);
+    }
+
+    esp_err_t in_gain(float v) const
+    {
+        return esp_codec_dev_set_in_gain(handle_->codec_dev, v);
+    }
+
+    // TODO: Add read/write wrappers
 };
 
 inline bool is_i2s(const dev<constants::device_type_audio_codec>& device)
 {
     return device.config()->data_if_type == DEV_AUDIO_CODEC_DATA_IF_TYPE_I2S;
 }
+
+inline esp_err_t get_periph_config(const dev<constants::device_type_audio_codec>& device,
+    periph_i2s_config_t** config)
+{
+    return esp_board_manager_get_periph_config(
+        device.config()->i2s_cfg.name, (void **)config);
+}
+
+
+inline esp_err_t get_periph_handle(const dev<constants::device_type_audio_codec>& device,
+    i2s_chan_handle_t* handle)
+{
+    void* h;
+    // https://docs.espressif.com/projects/esp-board-manager/en/latest/references/peripherals/i2s.html
+    // tells us we can retrieve i2s_chan_handle_t
+    const esp_err_t ret = esp_board_manager_get_periph_handle(
+        device.config()->i2s_cfg.name, &h);
+
+    if(ret == ESP_OK)   *handle = static_cast<i2s_chan_handle_t>(h);
+
+    return ret;
+}
+
+esp_err_t open(const dev<constants::device_type_audio_codec>& device,
+    const i2s_std_config_t* config);
+
+esp_err_t open(const dev<constants::device_type_audio_codec>& device,
+    const i2s_tdm_config_t* config);
+
+esp_err_t open(const dev<constants::device_type_audio_codec>& device);
+
+#else
+template <>
+class dev<constants::device_type_audio_codec> : public detail::unsupported {};
+#endif
+
+using dev_audio_codec = dev<constants::device_type_audio_codec>;
+
+}
+
+const char* to_string(i2s_comm_mode_t mode);
 
 inline bool is_std(const periph_i2s_config_t* conf)
 {
@@ -62,61 +115,7 @@ inline bool is_tdm(const periph_i2s_config_t* conf)
 #endif
 }
 
-inline esp_err_t get_periph_config(const dev<constants::device_type_audio_codec>& device,
-    periph_i2s_config_t** config)
+inline bool is_tx(const periph_i2s_config_t* conf)
 {
-    return esp_board_manager_get_periph_config(
-        device.config()->i2s_cfg.name, (void **)config);
+    return conf->direction & I2S_DIR_TX;
 }
-
-
-inline esp_err_t get_periph_handle(const dev<constants::device_type_audio_codec>& device,
-    i2s_chan_handle_t** handle)
-{
-    // https://docs.espressif.com/projects/esp-board-manager/en/latest/references/peripherals/i2s.html
-    // tells us we can retrieve i2s_chan_handle_t*
-    return esp_board_manager_get_periph_handle(
-        device.config()->i2s_cfg.name, (void **)handle);
-}
-
-esp_err_t open(const dev<constants::device_type_audio_codec>& device,
-    const i2s_std_config_t* config)
-{
-    const esp_codec_dev_sample_info_t fs
-    {
-        .bits_per_sample = config->slot_cfg.data_bit_width,
-        .channel = static_cast<uint8_t>(config->slot_cfg.slot_mode == I2S_SLOT_MODE_STEREO ? 2 : 1),
-        .sample_rate = config->clk_cfg.sample_rate_hz,
-    };
-    return device.open(&fs);
-}
-
-// We see "AUDIO_HW_BASE: audio_hw_get_order_list(68): Not supported" however init
-// does seem to work overall.
-// https://chatgpt.com/share/6ade6bb3-d4c8-83e8-9bf9-ebccbb6c921e
-esp_err_t open(const dev<constants::device_type_audio_codec>& device,
-    const i2s_tdm_config_t* config)
-{
-    const esp_codec_dev_sample_info_t fs
-    {
-        .bits_per_sample = config->slot_cfg.data_bit_width,
-        .channel = static_cast<uint8_t>(config->slot_cfg.total_slot),
-        .channel_mask = 0x03,
-        .sample_rate = config->clk_cfg.sample_rate_hz,
-        .mclk_multiple = config->clk_cfg.mclk_multiple,
-    };
-    return device.open(&fs);
-}
-
-
-#else
-template <>
-class dev<constants::device_type_audio_codec> : public detail::unsupported {};
-#endif
-
-using dev_audio_codec = dev<constants::device_type_audio_codec>;
-
-}
-
-const char* to_string(i2s_comm_mode_t mode);
-
