@@ -16,6 +16,7 @@
 #include <nvs_flash.h>
 
 void lvgl_hello();
+void audio_init();
 void buttons_init();
 
 extern "C" void app_main(void)
@@ -35,6 +36,10 @@ extern "C" void app_main(void)
 
 #ifdef CONFIG_ESP_BOARD_DEV_BUTTON_SUPPORT
     buttons_init();
+#endif
+
+#ifdef CONFIG_ESP_BOARD_DEV_AUDIO_CODEC_SUPPORT
+    audio_init();
 #endif
 
 #ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT

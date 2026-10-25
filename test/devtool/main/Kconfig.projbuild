@@ -1,0 +1,8 @@
+menu "embr::bmgr::devtool"
+
+    config DEVTOOL_NAME_AUDIO_DAC
+        string "Audio DAC (codec) device name"
+        depends on ESP_BOARD_DEV_AUDIO_CODEC_SUPPORT
+        default "audio_dac"
+
+endmenu
