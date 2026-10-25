@@ -48,6 +48,20 @@ inline bool is_i2s(const dev<constants::device_type_audio_codec>& device)
     return device.config()->data_if_type == DEV_AUDIO_CODEC_DATA_IF_TYPE_I2S;
 }
 
+inline bool is_std(const periph_i2s_config_t* conf)
+{
+    return conf->mode == I2S_COMM_MODE_STD;
+}
+
+inline bool is_tdm(const periph_i2s_config_t* conf)
+{
+#if SOC_I2S_SUPPORTS_TDM
+    return conf->mode == I2S_COMM_MODE_TDM;
+#else
+    return false;
+#endif
+}
+
 inline esp_err_t get_periph_config(const dev<constants::device_type_audio_codec>& device,
     periph_i2s_config_t** config)
 {
@@ -103,4 +117,6 @@ class dev<constants::device_type_audio_codec> : public detail::unsupported {};
 using dev_audio_codec = dev<constants::device_type_audio_codec>;
 
 }
+
+const char* to_string(i2s_comm_mode_t mode);
 

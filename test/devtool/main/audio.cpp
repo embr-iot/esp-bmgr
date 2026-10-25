@@ -12,23 +12,6 @@ const char* TAG = "embr::bmgr::devtool::audio";
 
 }
 
-const char* to_string(i2s_comm_mode_t mode)
-{
-    switch(mode)
-    {
-        case I2S_COMM_MODE_STD: return "STD";
-#if SOC_I2S_SUPPORTS_PDM
-        case I2S_COMM_MODE_PDM: return "PDM";
-#endif
-#if SOC_I2S_SUPPORTS_TDM
-        case I2S_COMM_MODE_TDM: return "TDM";
-#endif
-        case I2S_COMM_MODE_NONE: return "NONE";
-    }
-
-    abort();
-}
-
 void audio_init()
 {
 #ifdef CONFIG_ESP_BOARD_DEV_AUDIO_CODEC_SUPPORT
