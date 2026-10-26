@@ -25,12 +25,12 @@ void audio_init()
     if(conf->mode == I2S_COMM_MODE_STD)
     {
         ESP_LOGI(TAG, "hz=%u", conf->i2s_cfg.std.clk_cfg.sample_rate_hz);
-        ESP_ERROR_CHECK(open(codec, &conf->i2s_cfg.std));
+        ESP_ERROR_CHECK(open(codec, conf->i2s_cfg.std));
     }
     else if(conf->mode == I2S_COMM_MODE_TDM)
     {
         ESP_LOGI(TAG, "hz=%u", conf->i2s_cfg.tdm.clk_cfg.sample_rate_hz);
-        ESP_ERROR_CHECK(open(codec, &conf->i2s_cfg.tdm));
+        ESP_ERROR_CHECK(open(codec, conf->i2s_cfg.tdm));
     }
     
     //ESP_ERROR_CHECK(codec.open());
