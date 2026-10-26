@@ -115,6 +115,7 @@ using dev::open;
 
 }
 
+#ifdef CONFIG_ESP_BOARD_PERIPH_I2S_SUPPORT
 const char* to_string(i2s_comm_mode_t mode);
 
 namespace embr::bmgr::dev {
@@ -139,3 +140,4 @@ inline bool is_tx(const periph_i2s_config_t& conf)
 }
 
 }
+#endif

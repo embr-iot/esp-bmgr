@@ -24,6 +24,7 @@ const char* to_string(i2s_comm_mode_t mode)
     abort();
 }
 
+#ifdef CONFIG_ESP_BOARD_DEV_AUDIO_CODEC_SUPPORT
 namespace embr::bmgr::dev {
 
 esp_err_t open(const audio_codec& codec,
@@ -56,5 +57,6 @@ esp_err_t open(const audio_codec& codec,
 }
 
 }
+#endif
 
 #endif
