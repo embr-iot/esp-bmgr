@@ -33,7 +33,7 @@ struct unsupported
 };
 
 template <class Handle, class Config>
-class dev
+class device
 {
     static constexpr const char* TAG = "embr::bmgr";
 
@@ -42,7 +42,7 @@ protected:
     Config* config_{};
 
 public:
-    constexpr dev() = default;
+    constexpr device() = default;
 
     static constexpr bool supported = true;
 
@@ -67,7 +67,7 @@ public:
     // Purely for convenience
     const char* name() const { return config_->name; }
 
-    constexpr bool operator==(const dev& compare_to) const
+    constexpr bool operator==(const device& compare_to) const
     {
         return handle_ == compare_to.handle_;
     }

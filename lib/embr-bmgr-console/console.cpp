@@ -5,11 +5,11 @@
 #include <embr/bmgr/iterator.h>
 
 #ifdef CONFIG_ESP_BOARD_DEV_BUTTON_SUPPORT
-#include <embr/bmgr/dev_button.h>
+#include <embr/bmgr/dev/button.h>
 #endif
 
 #ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
-#include <embr/bmgr/dev_led_strip.h>
+#include <embr/bmgr/dev/led_strip.h>
 #endif
 
 #include <console_simple_init.h>
@@ -43,7 +43,7 @@ struct
 }   args;
 
 #ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
-bmgr::dev_led_strip led_strip;
+bmgr::dev::led_strip led_strip;
 #endif
 
 }

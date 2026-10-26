@@ -1,7 +1,7 @@
 #pragma once
 
-#include "base.h"
-#include "constants.h"
+#include "../base.h"
+#include "../constants.h"
 
 namespace embr::bmgr {
 
@@ -9,11 +9,11 @@ namespace embr::bmgr {
 
 #ifdef CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT
 template <>
-class dev<constants::device_type_lcd_touch> : public detail::dev<
+class device<constants::device_type_lcd_touch> : public detail::device<
     dev_lcd_touch_handles_t,
     void>
 {
-    using base_type = detail::dev<
+    using base_type = detail::device<
         dev_lcd_touch_handles_t,
         void>;
 
@@ -27,9 +27,13 @@ public:
 };
 #else
 template <>
-class dev<constants::device_type_lcd_touch> : public detail::unsupported {};
+class device<constants::device_type_lcd_touch> : public detail::unsupported {};
 #endif
 
-using dev_lcd_touch = dev<constants::device_type_lcd_touch>;
+namespace dev {
+
+using lcd_touch = device<constants::device_type_lcd_touch>;
+
+}
 
 }

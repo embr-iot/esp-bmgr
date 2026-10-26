@@ -1,26 +1,26 @@
 #pragma once
 
-#include "base.h"
-#include "constants.h"
-#include "fwd.h"
+#include "../base.h"
+#include "../constants.h"
+#include "../fwd.h"
 
 namespace embr::bmgr {
 
 #ifdef CONFIG_ESP_BOARD_DEV_BUTTON_SUPPORT
 template <>
-class dev<constants::device_type_button> : public detail::dev<
+class device<constants::device_type_button> : public detail::device<
     dev_button_handles_t,
     dev_button_config_t>
 {
-    using base_type = detail::dev<
+    using base_type = detail::device<
         dev_button_handles_t,
         dev_button_config_t>;
 
 public:
     static constexpr const char* type = constants::device_type_button;
 
-    dev() = default;
-    dev(const char* name)
+    device() = default;
+    device(const char* name)
     {
         ESP_ERROR_CHECK(get(name));
     }
@@ -36,9 +36,13 @@ public:
 };
 #else
 template <>
-class dev<constants::device_type_button> : public detail::unsupported {};
+class device<constants::device_type_button> : public detail::unsupported {};
 #endif
 
-using dev_button = dev<constants::device_type_button>;
+namespace dev {
+
+using button = device<constants::device_type_button>;
+
+}
 
 }

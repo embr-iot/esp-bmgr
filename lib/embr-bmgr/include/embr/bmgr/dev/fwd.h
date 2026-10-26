@@ -2,6 +2,6 @@
 
 // EXPERIMENTAL
 
-namespace embr::bmgr::dev_exp {
+namespace embr::bmgr::dev {
 
 }
