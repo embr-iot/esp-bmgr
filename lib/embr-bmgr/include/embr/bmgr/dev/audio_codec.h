@@ -106,8 +106,10 @@ inline esp_err_t get_periph_handle(const dev::audio_codec& codec,
 esp_err_t open(const dev::audio_codec& codec,
     const i2s_std_config_t& config);
 
+#if SOC_I2S_SUPPORTS_TDM
 esp_err_t open(const dev::audio_codec& codec,
     const i2s_tdm_config_t& config);
+#endif
 
 esp_err_t open(const dev::audio_codec& codec);
 

@@ -39,6 +39,7 @@ esp_err_t open(const dev::audio_codec& codec,
     return codec.open(fs);
 }
 
+#if SOC_I2S_SUPPORTS_TDM
 // We see "AUDIO_HW_BASE: audio_hw_get_order_list(68): Not supported" however init
 // does seem to work overall.
 // https://chatgpt.com/share/6ade6bb3-d4c8-83e8-9bf9-ebccbb6c921e
@@ -55,6 +56,7 @@ esp_err_t open(const dev::audio_codec& codec,
     };
     return codec.open(fs);
 }
+#endif
 
 }
 #endif

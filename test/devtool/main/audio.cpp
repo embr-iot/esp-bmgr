@@ -27,11 +27,13 @@ void audio_init()
         ESP_LOGI(TAG, "hz=%u", conf->i2s_cfg.std.clk_cfg.sample_rate_hz);
         ESP_ERROR_CHECK(open(codec, conf->i2s_cfg.std));
     }
+#if SOC_I2S_SUPPORTS_TDM
     else if(conf->mode == I2S_COMM_MODE_TDM)
     {
         ESP_LOGI(TAG, "hz=%u", conf->i2s_cfg.tdm.clk_cfg.sample_rate_hz);
         ESP_ERROR_CHECK(open(codec, conf->i2s_cfg.tdm));
     }
+#endif
     
     //ESP_ERROR_CHECK(codec.open());
 #endif
