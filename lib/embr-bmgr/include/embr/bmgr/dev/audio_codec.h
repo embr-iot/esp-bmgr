@@ -1,7 +1,18 @@
 #pragma once
 
+#include <sdkconfig.h>
+
 #include "../base.h"
 #include "../constants.h"
+#include "fwd.h"
+
+#ifdef CONFIG_ESP_BOARD_DEV_AUDIO_CODEC_SUPPORT
+#include <dev_audio_codec.h>
+#endif
+#ifdef CONFIG_ESP_BOARD_PERIPH_I2S_SUPPORT
+#include <periph_i2s.h>
+#endif
+
 
 namespace embr::bmgr {
 #ifdef CONFIG_ESP_BOARD_DEV_AUDIO_CODEC_SUPPORT

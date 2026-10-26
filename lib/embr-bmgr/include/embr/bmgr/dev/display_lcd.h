@@ -2,8 +2,9 @@
 
 #include "../base.h"
 
-#include <esp_board_manager.h>
+#ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
 #include <esp_board_manager_includes.h>
+#endif
 
 namespace embr::bmgr::dev {
 

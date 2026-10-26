@@ -6,8 +6,6 @@
 #include <dev_ledc_ctrl.h>
 #endif
 
-// EXPERIMENTAL - not (yet) a device<> specialization
-
 namespace embr::bmgr::dev {
 
 #ifdef CONFIG_ESP_BOARD_DEV_LEDC_CTRL_SUPPORT

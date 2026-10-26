@@ -3,7 +3,6 @@
 #include "fwd.h"
 
 #include <esp_board_manager.h>
-#include <esp_board_manager_includes.h>
 
 #include <esp_check.h>
 

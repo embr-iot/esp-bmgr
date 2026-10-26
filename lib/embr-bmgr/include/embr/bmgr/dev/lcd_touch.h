@@ -3,6 +3,12 @@
 #include "../base.h"
 #include "../constants.h"
 
+#include "fwd.h"
+
+#ifdef CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT
+#include <dev_lcd_touch.h>
+#endif
+
 namespace embr::bmgr {
 
 // UNTESTED

@@ -2,6 +2,7 @@
 
 #include "constants.h"
 #include "fwd.h"
+#include "dev/fwd.h"
 
 #include <esp_board_device.h>
 

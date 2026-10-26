@@ -1,6 +1,6 @@
 #pragma once
 
-// EXPERIMENTAL
+#include "fwd.h"
 
 namespace embr::bmgr::dev {
 

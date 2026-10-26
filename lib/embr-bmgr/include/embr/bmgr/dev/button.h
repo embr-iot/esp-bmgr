@@ -2,7 +2,11 @@
 
 #include "../base.h"
 #include "../constants.h"
-#include "../fwd.h"
+#include "fwd.h"
+
+#ifdef CONFIG_ESP_BOARD_DEV_BUTTON_SUPPORT
+#include <dev_button.h>
+#endif
 
 namespace embr::bmgr {
 

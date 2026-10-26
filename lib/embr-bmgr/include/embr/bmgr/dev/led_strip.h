@@ -2,6 +2,11 @@
 
 #include "../base.h"
 #include "../constants.h"
+#include "fwd.h"
+
+#ifdef CONFIG_ESP_BOARD_DEV_LED_STRIP_SUPPORT
+#include <dev_led_strip.h>
+#endif
 
 namespace embr::bmgr {
 
