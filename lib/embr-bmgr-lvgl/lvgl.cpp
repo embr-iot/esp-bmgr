@@ -2,7 +2,7 @@
 // https://github.com/espressif/esp-board-manager/blob/a00b85b22c28831693529a6af01a1f842529ae3b/esp_board_manager/test_apps/main/test_dev_lcd_init.c
 
 #include <embr/bmgr/lvgl.h>
-#include <embr/bmgr/dev_display_lcd.h>
+#include <embr/bmgr/dev/display_lcd.h>
 
 #include <esp_board_manager.h>
 #include <esp_board_manager_includes.h>
@@ -74,11 +74,11 @@ static void fake_encoder_init(lv_display_t*, void* context = nullptr) {}
 
 extern "C" esp_err_t embr_lvgl_init(const char* name)
 {
-    embr::bmgr::dev_display_lcd dev;
+    embr::bmgr::dev::display_lcd lcd;
     
     esp_err_t ret;
 
-    if((ret = dev.init(name)) != ESP_OK)  return ret;
+    if((ret = lcd.init(name)) != ESP_OK)  return ret;
 
     constexpr lvgl_port_cfg_t lvgl_cfg = ESP_LVGL_PORT_INIT_CONFIG();
 
@@ -86,9 +86,9 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
         lvgl_port_init(&lvgl_cfg),
         TAG, "Could not initialize LVGL");
 
-    esp_lcd_panel_handle_t panel_handle = dev.handle()->panel_handle;
-    esp_lcd_panel_io_handle_t io_handle = dev.handle()->io_handle;
-    const dev_display_lcd_config_t* lcd_cfg = dev.config();
+    esp_lcd_panel_handle_t panel_handle = lcd.handle()->panel_handle;
+    esp_lcd_panel_io_handle_t io_handle = lcd.handle()->io_handle;
+    const dev_display_lcd_config_t* lcd_cfg = lcd.config();
 
 #ifdef CONFIG_EMBR_LVGL_PSRAM_FRAMEBUFFER
     const uint32_t lvgl_buffer_pixels = lcd_cfg->lcd_width * lcd_cfg->lcd_height;

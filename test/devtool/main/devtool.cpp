@@ -4,7 +4,7 @@
 #include <embr/bmgr/lvgl.h>
 #endif
 
-#include <embr/bmgr/dev_lcd_touch.h>    // Just to make sure he compiles
+#include <embr/bmgr/dev/lcd_touch.h>    // Just to make sure he compiles
 
 #include <console_simple_init.h>
 

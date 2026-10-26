@@ -1,5 +1,5 @@
-#include <embr/bmgr/dev_button.h>
-#include <embr/bmgr/dev_led_strip.h>
+#include <embr/bmgr/dev/button.h>
+#include <embr/bmgr/dev/led_strip.h>
 #include <embr/bmgr/iterator.h>
 
 #ifdef CONFIG_ESP_BOARD_DEV_BUTTON_SUPPORT
@@ -93,12 +93,12 @@ void buttons_init()
 
     for(iterator it; it != iterator::end(); ++it)
     {
-        if constexpr(bmgr::dev_button::supported)
+        if constexpr(bmgr::dev::button::supported)
         {
-            bmgr::dev_button dev(*it);
+            bmgr::dev::button button(*it);
 
-            ESP_ERROR_CHECK(dev.register_cb(BUTTON_PRESS_DOWN, callback, (void*)*it));
-            ESP_ERROR_CHECK(dev.register_cb(BUTTON_PRESS_UP, callback, (void*)*it));
+            ESP_ERROR_CHECK(button.register_cb(BUTTON_PRESS_DOWN, callback, (void*)*it));
+            ESP_ERROR_CHECK(button.register_cb(BUTTON_PRESS_UP, callback, (void*)*it));
         }
         else
             ESP_LOGI(TAG, "Button: %s", *it);

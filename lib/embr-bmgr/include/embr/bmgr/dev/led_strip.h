@@ -1,7 +1,7 @@
 #pragma once
 
-#include "base.h"
-#include "constants.h"
+#include "../base.h"
+#include "../constants.h"
 
 namespace embr::bmgr {
 
@@ -16,11 +16,11 @@ struct dev_led_strip_traits :
 };
 
 template <>
-class dev<constants::device_type_led_strip> : public detail::dev<
+class device<constants::device_type_led_strip> : public detail::device<
     dev_led_strip_handles_t,
     dev_led_strip_config_t>
 {
-    using base_type = detail::dev<
+    using base_type = detail::device<
         dev_led_strip_handles_t,
         dev_led_strip_config_t>;
     using base_type::handle_;
@@ -28,8 +28,8 @@ class dev<constants::device_type_led_strip> : public detail::dev<
 public:
     static constexpr const char* type = constants::device_type_led_strip;
 
-    dev() = default;
-    dev(const char* name)
+    device() = default;
+    device(const char* name)
     {
         ESP_ERROR_CHECK(get(name));
     }
@@ -46,10 +46,14 @@ public:
 };
 #else
 template <>
-class dev<constants::device_type_led_strip> : public detail::unsupported {};
+class device<constants::device_type_led_strip> : public detail::unsupported {};
 #endif
 
-using dev_led_strip = dev<constants::device_type_led_strip>;
+namespace dev {
+
+using led_strip = device<constants::device_type_led_strip>;
+
+}
 
 }
 

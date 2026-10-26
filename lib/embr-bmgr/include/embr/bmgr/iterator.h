@@ -99,7 +99,7 @@ class device_iterator : public detail::device_name_iterator
     using this_type = device_iterator;
 
     using base_type::bump;
-    using device_type = dev<type>;
+    using device_type = device<type>;
 
     device_type device_;
 
