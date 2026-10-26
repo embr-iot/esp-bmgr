@@ -64,13 +64,15 @@ namespace dev {
 
 using audio_codec = device<constants::device_type_audio_codec>;
 
+}
+
 #ifdef CONFIG_ESP_BOARD_DEV_AUDIO_CODEC_SUPPORT
-inline bool is_i2s(const audio_codec& codec)
+inline bool is_i2s(const dev::audio_codec& codec)
 {
     return codec.config()->data_if_type == DEV_AUDIO_CODEC_DATA_IF_TYPE_I2S;
 }
 
-inline esp_err_t get_periph_config(const audio_codec& codec,
+inline esp_err_t get_periph_config(const dev::audio_codec& codec,
     periph_i2s_config_t** config)
 {
     return esp_board_manager_get_periph_config(
@@ -78,7 +80,7 @@ inline esp_err_t get_periph_config(const audio_codec& codec,
 }
 
 
-inline esp_err_t get_periph_handle(const audio_codec& codec,
+inline esp_err_t get_periph_handle(const dev::audio_codec& codec,
     i2s_chan_handle_t* handle)
 {
     void* h;
@@ -92,25 +94,14 @@ inline esp_err_t get_periph_handle(const audio_codec& codec,
     return ret;
 }
 
-esp_err_t open(const audio_codec& codec,
+esp_err_t open(const dev::audio_codec& codec,
     const i2s_std_config_t& config);
 
-esp_err_t open(const audio_codec& codec,
+esp_err_t open(const dev::audio_codec& codec,
     const i2s_tdm_config_t& config);
 
-esp_err_t open(const audio_codec& codec);
+esp_err_t open(const dev::audio_codec& codec);
 
-#endif
-
-}
-
-#ifdef CONFIG_ESP_BOARD_DEV_AUDIO_CODEC_SUPPORT
-// Keeps unqualified calls like open(codec, ...) working via ADL, since
-// device<> itself lives in embr::bmgr rather than embr::bmgr::dev
-using dev::is_i2s;
-using dev::get_periph_config;
-using dev::get_periph_handle;
-using dev::open;
 #endif
 
 }

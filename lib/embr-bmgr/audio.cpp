@@ -25,9 +25,9 @@ const char* to_string(i2s_comm_mode_t mode)
 }
 
 #ifdef CONFIG_ESP_BOARD_DEV_AUDIO_CODEC_SUPPORT
-namespace embr::bmgr::dev {
+namespace embr::bmgr {
 
-esp_err_t open(const audio_codec& codec,
+esp_err_t open(const dev::audio_codec& codec,
     const i2s_std_config_t& config)
 {
     const esp_codec_dev_sample_info_t fs
@@ -42,7 +42,7 @@ esp_err_t open(const audio_codec& codec,
 // We see "AUDIO_HW_BASE: audio_hw_get_order_list(68): Not supported" however init
 // does seem to work overall.
 // https://chatgpt.com/share/6ade6bb3-d4c8-83e8-9bf9-ebccbb6c921e
-esp_err_t open(const audio_codec& codec,
+esp_err_t open(const dev::audio_codec& codec,
     const i2s_tdm_config_t& config)
 {
     const esp_codec_dev_sample_info_t fs
