@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../base.h"
+#include "base.h"
 
 #ifdef CONFIG_ESP_BOARD_DEV_LEDC_CTRL_SUPPORT
 #include <dev_ledc_ctrl.h>
