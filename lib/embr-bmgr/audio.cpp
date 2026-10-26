@@ -27,32 +27,32 @@ const char* to_string(i2s_comm_mode_t mode)
 namespace embr::bmgr {
 
 esp_err_t open(const dev<constants::device_type_audio_codec>& device,
-    const i2s_std_config_t* config)
+    const i2s_std_config_t& config)
 {
     const esp_codec_dev_sample_info_t fs
     {
-        .bits_per_sample = config->slot_cfg.data_bit_width,
-        .channel = static_cast<uint8_t>(config->slot_cfg.slot_mode == I2S_SLOT_MODE_STEREO ? 2 : 1),
-        .sample_rate = config->clk_cfg.sample_rate_hz,
+        .bits_per_sample = config.slot_cfg.data_bit_width,
+        .channel = static_cast<uint8_t>(config.slot_cfg.slot_mode == I2S_SLOT_MODE_STEREO ? 2 : 1),
+        .sample_rate = config.clk_cfg.sample_rate_hz,
     };
-    return device.open(&fs);
+    return device.open(fs);
 }
 
 // We see "AUDIO_HW_BASE: audio_hw_get_order_list(68): Not supported" however init
 // does seem to work overall.
 // https://chatgpt.com/share/6ade6bb3-d4c8-83e8-9bf9-ebccbb6c921e
 esp_err_t open(const dev<constants::device_type_audio_codec>& device,
-    const i2s_tdm_config_t* config)
+    const i2s_tdm_config_t& config)
 {
     const esp_codec_dev_sample_info_t fs
     {
-        .bits_per_sample = config->slot_cfg.data_bit_width,
-        .channel = static_cast<uint8_t>(config->slot_cfg.total_slot),
+        .bits_per_sample = config.slot_cfg.data_bit_width,
+        .channel = static_cast<uint8_t>(config.slot_cfg.total_slot),
         .channel_mask = 0x03,
-        .sample_rate = config->clk_cfg.sample_rate_hz,
-        .mclk_multiple = config->clk_cfg.mclk_multiple,
+        .sample_rate = config.clk_cfg.sample_rate_hz,
+        .mclk_multiple = config.clk_cfg.mclk_multiple,
     };
-    return device.open(&fs);
+    return device.open(fs);
 }
 
 }

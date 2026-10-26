@@ -30,11 +30,11 @@ public:
         ESP_ERROR_CHECK(get(name));
     }
 
-    esp_err_t open(const esp_codec_dev_sample_info_t* fs) const
+    esp_err_t open(const esp_codec_dev_sample_info_t& fs) const
     {
         return esp_codec_dev_open(handle_->codec_dev,
             // DEBT: Taking a gamble that they aren't modifying 'fs'
-            const_cast<esp_codec_dev_sample_info_t*>(fs));
+            const_cast<esp_codec_dev_sample_info_t*>(&fs));
     }
 
     esp_err_t close() const
@@ -83,10 +83,10 @@ inline esp_err_t get_periph_handle(const dev<constants::device_type_audio_codec>
 }
 
 esp_err_t open(const dev<constants::device_type_audio_codec>& device,
-    const i2s_std_config_t* config);
+    const i2s_std_config_t& config);
 
 esp_err_t open(const dev<constants::device_type_audio_codec>& device,
-    const i2s_tdm_config_t* config);
+    const i2s_tdm_config_t& config);
 
 esp_err_t open(const dev<constants::device_type_audio_codec>& device);
 
@@ -101,21 +101,21 @@ using dev_audio_codec = dev<constants::device_type_audio_codec>;
 
 const char* to_string(i2s_comm_mode_t mode);
 
-inline bool is_std(const periph_i2s_config_t* conf)
+inline bool is_std(const periph_i2s_config_t& conf)
 {
-    return conf->mode == I2S_COMM_MODE_STD;
+    return conf.mode == I2S_COMM_MODE_STD;
 }
 
-inline bool is_tdm(const periph_i2s_config_t* conf)
+inline bool is_tdm(const periph_i2s_config_t& conf)
 {
 #if SOC_I2S_SUPPORTS_TDM
-    return conf->mode == I2S_COMM_MODE_TDM;
+    return conf.mode == I2S_COMM_MODE_TDM;
 #else
     return false;
 #endif
 }
 
-inline bool is_tx(const periph_i2s_config_t* conf)
+inline bool is_tx(const periph_i2s_config_t& conf)
 {
-    return conf->direction & I2S_DIR_TX;
+    return conf.direction & I2S_DIR_TX;
 }
