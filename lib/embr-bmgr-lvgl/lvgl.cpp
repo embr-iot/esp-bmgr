@@ -184,8 +184,7 @@ esp_err_t init(const char* name, lv_display_t** disp_out)
         fake_encoder_init(disp);
         if(disp_out)    *disp_out = disp;
 #ifdef CONFIG_EMBR_LVGL_INIT_TOUCH
-        using namespace embr;
-        using iterator = bmgr::device_iterator<bmgr::constants::device_type_lcd_touch>;
+        using iterator = bmgr::dev::lcd_touch_iterator;
 
         iterator touch = iterator::begin();
         lvgl::add_touch(disp, *touch);

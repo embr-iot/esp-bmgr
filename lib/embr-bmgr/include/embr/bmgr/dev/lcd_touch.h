@@ -2,6 +2,7 @@
 
 #include "base.h"
 #include "../constants.h"
+#include "../iterator.h"
 
 #include "fwd.h"
 
@@ -11,17 +12,17 @@
 
 namespace embr::bmgr {
 
-// UNTESTED
-
 #ifdef CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT
 template <>
 class device<constants::device_type_lcd_touch> : public detail::device<
     dev_lcd_touch_handles_t,
-    void>
+    // NOTE: Unproven whether dev_lcd_touch_config_t is the right guy, but probably
+    // See https://docs.espressif.com/projects/esp-board-manager/en/latest/migration/migrate-to-0.6.html
+    dev_lcd_touch_config_t>
 {
     using base_type = detail::device<
         dev_lcd_touch_handles_t,
-        void>;
+        dev_lcd_touch_config_t>;
     using base_type::handle_;
 
 public:
@@ -45,6 +46,7 @@ class device<constants::device_type_lcd_touch> : public detail::unsupported {};
 namespace dev {
 
 using lcd_touch = device<constants::device_type_lcd_touch>;
+using lcd_touch_iterator = device_iterator<bmgr::constants::device_type_lcd_touch>;
 
 }
 
