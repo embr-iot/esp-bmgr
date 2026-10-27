@@ -73,15 +73,14 @@ public:
     }
 
     // Forwards to free add_event_cb (obj_event.h).
-    // Returns auto since lv_obj_add_event_cb returns void on LVGL 9.0, lv_event_dsc_t* from 9.1
     template <auto Method, class Context>
-    auto add_event_cb(lv_event_code_t filter, Context* context) const
+    lv_event_dsc_t* add_event_cb(lv_event_code_t filter, Context* context) const
     {
         return wrapper::add_event_cb<Method>(obj_, filter, context);
     }
 
     template <class F, class Context>
-    auto add_event_cb(F, lv_event_code_t filter, Context* context) const
+    lv_event_dsc_t* add_event_cb(F, lv_event_code_t filter, Context* context) const
     {
         return wrapper::add_event_cb(obj_, F{}, filter, context);
     }

@@ -2,4 +2,4 @@ version: 0.1.0
 description: embr C++ wrappers for lvgl
 
 dependencies:
-  lvgl/lvgl: ^9
+  lvgl/lvgl: ^9.1

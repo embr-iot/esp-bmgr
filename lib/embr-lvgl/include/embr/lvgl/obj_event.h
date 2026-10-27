@@ -10,9 +10,8 @@ namespace embr::lvgl::inline wrapper {
 
 // Thunks stateless functor (i.e. captureless lambda) into lv_event_cb_t.
 // F invoked as F{}(lv_event_t*, Context*), context travels via user_data.
-// Returns auto since lv_obj_add_event_cb returns void on LVGL 9.0, lv_event_dsc_t* from 9.1
 template <class F, class Context>
-auto add_event_cb(lv_obj_t* obj, F, lv_event_code_t filter, Context* context)
+lv_event_dsc_t* add_event_cb(lv_obj_t* obj, F, lv_event_code_t filter, Context* context)
 {
     static_assert(std::is_empty_v<F> && std::is_default_constructible_v<F>,
         "F must be stateless, i.e. a captureless lambda");
@@ -28,9 +27,8 @@ auto add_event_cb(lv_obj_t* obj, F, lv_event_code_t filter, Context* context)
 
 // Thunks member function into lv_event_cb_t.
 // Method invoked as (context->*Method)(lv_event_t*).
-// Returns auto since lv_obj_add_event_cb returns void on LVGL 9.0, lv_event_dsc_t* from 9.1
 template <auto Method, class Context>
-auto add_event_cb(lv_obj_t* obj, lv_event_code_t filter, Context* context)
+lv_event_dsc_t* add_event_cb(lv_obj_t* obj, lv_event_code_t filter, Context* context)
 {
     static_assert(std::is_member_function_pointer_v<decltype(Method)>,
         "Method must be a pointer to a non-static member function");
