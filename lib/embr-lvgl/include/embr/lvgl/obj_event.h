@@ -12,18 +12,16 @@ namespace embr::lvgl::inline wrapper {
 // F invoked as F{}(lv_event_t*, Context*), context travels via user_data.
 // Returns auto since lv_obj_add_event_cb returns void on LVGL 9.0, lv_event_dsc_t* from 9.1
 template <class F, class Context>
-auto add_event_cb(lv_obj_t* obj, F&&, lv_event_code_t filter, Context* context)
+auto add_event_cb(lv_obj_t* obj, F, lv_event_code_t filter, Context* context)
 {
-    using functor = std::remove_cvref_t<F>;
-
-    static_assert(std::is_empty_v<functor> && std::is_default_constructible_v<functor>,
+    static_assert(std::is_empty_v<F> && std::is_default_constructible_v<F>,
         "F must be stateless, i.e. a captureless lambda");
 
     return lv_obj_add_event_cb(obj, [](lv_event_t* event)
         {
             auto self = static_cast<Context*>(lv_event_get_user_data(event));
 
-            functor{}(event, self);
+            F{}(event, self);
         },
         filter, context);
 }

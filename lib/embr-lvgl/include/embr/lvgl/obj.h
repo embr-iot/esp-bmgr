@@ -7,10 +7,8 @@
 
 #include "obj_event.h"
 
-#include <utility>
-
 // LVGL 9.6 adds per-flag calls (lv_obj_set_hidden etc.) and deprecates generic ones
-#define EMBR_LVGL_HAS_PER_FLAG_API \
+#define FEATURE_EMBR_LVGL_PER_FLAG_API \
     (LVGL_VERSION_MAJOR > 9 || (LVGL_VERSION_MAJOR == 9 && LVGL_VERSION_MINOR >= 6))
 
 namespace embr::lvgl::inline wrapper {
@@ -27,7 +25,7 @@ public:
     // Creates child of this object
     object create() const { return lv_obj_create(obj_); }
 
-#if EMBR_LVGL_HAS_PER_FLAG_API
+#if FEATURE_EMBR_LVGL_PER_FLAG_API
     // Generic form kept for convenience, deprecation muted here only
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
@@ -46,7 +44,7 @@ public:
     {
         return lv_obj_has_flag(obj_, flag);
     }
-#if EMBR_LVGL_HAS_PER_FLAG_API
+#if FEATURE_EMBR_LVGL_PER_FLAG_API
 #pragma GCC diagnostic pop
 #endif
 
@@ -83,9 +81,9 @@ public:
     }
 
     template <class F, class Context>
-    auto add_event_cb(F&& f, lv_event_code_t filter, Context* context) const
+    auto add_event_cb(F, lv_event_code_t filter, Context* context) const
     {
-        return wrapper::add_event_cb(obj_, std::forward<F>(f), filter, context);
+        return wrapper::add_event_cb(obj_, F{}, filter, context);
     }
 
     // Dumb wrapper, so freely converts to underlying lv_obj_t
@@ -94,7 +92,7 @@ public:
 
 inline void hidden(object o, bool v)
 {
-#if EMBR_LVGL_HAS_PER_FLAG_API
+#if FEATURE_EMBR_LVGL_PER_FLAG_API
     lv_obj_set_hidden(o, v);
 #else
     o.set_flag(LV_OBJ_FLAG_HIDDEN, v);
@@ -103,7 +101,7 @@ inline void hidden(object o, bool v)
 
 inline bool hidden(object o)
 {
-#if EMBR_LVGL_HAS_PER_FLAG_API
+#if FEATURE_EMBR_LVGL_PER_FLAG_API
     return lv_obj_is_hidden(o);
 #else
     return o.has_flag(LV_OBJ_FLAG_HIDDEN);
@@ -111,5 +109,3 @@ inline bool hidden(object o)
 }
 
 }
-
-#undef EMBR_LVGL_HAS_PER_FLAG_API
