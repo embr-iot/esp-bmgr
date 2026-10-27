@@ -1,8 +1,10 @@
 // Guidance from
 // https://github.com/espressif/esp-board-manager/blob/a00b85b22c28831693529a6af01a1f842529ae3b/esp_board_manager/test_apps/main/test_dev_lcd_init.c
 
+#include <embr/bmgr/iterator.h>
 #include <embr/bmgr/lvgl.h>
 #include <embr/bmgr/dev/display_lcd.h>
+#include <embr/bmgr/dev/lcd_touch.h>
 
 #include <esp_board_manager.h>
 #include <esp_board_manager_includes.h>
@@ -72,7 +74,24 @@ static void fake_encoder_init(lv_display_t* disp, Context* context = nullptr)
 static void fake_encoder_init(lv_display_t*, void* context = nullptr) {}
 #endif
 
-extern "C" esp_err_t embr_lvgl_init(const char* name)
+namespace embr::lvgl {
+
+#ifdef CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT
+lv_indev_t* add_touch(lv_display_t* disp, const bmgr::dev::lcd_touch& touch)
+{
+    const lvgl_port_touch_cfg_t touch_cfg
+    {
+        .disp = disp,
+        .handle = touch.touch_handle(),
+    };
+
+    return lvgl_port_add_touch(&touch_cfg);        
+}
+#endif
+
+}
+
+extern "C" esp_err_t embr_lvgl_init(const char* name, lv_display_t** disp_out)
 {
     embr::bmgr::dev::display_lcd lcd;
     
@@ -163,6 +182,7 @@ extern "C" esp_err_t embr_lvgl_init(const char* name)
     if(disp)
     {
         fake_encoder_init(disp);
+        if(disp_out)    *disp_out = disp;
         return ESP_OK;
     }
 

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <embr/bmgr/constants.h>
+#include <embr/bmgr/dev/fwd.h>
 #include <embr/platform/freertos/mutex.h>
 #include <embr/thunk.h>
 
@@ -15,12 +17,22 @@
 extern "C" {
 #endif
 
-esp_err_t embr_lvgl_init(const char* name = CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_NAME);
+esp_err_t embr_lvgl_init(
+    const char* name = CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_NAME,
+    lv_display_t** disp_out = nullptr
+);
 
 
 #ifdef __cplusplus
 }
 #endif
+
+namespace embr::lvgl {
+
+lv_indev_t* add_touch(lv_display_t*,
+    const bmgr::device<bmgr::constants::device_type_lcd_touch>&);
+
+}
 
 #if CONFIG_EMBR_LVGL_THUNK
 namespace embr::lvgl::detail {

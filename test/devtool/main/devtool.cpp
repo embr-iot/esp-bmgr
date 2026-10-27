@@ -4,7 +4,8 @@
 #include <embr/bmgr/lvgl.h>
 #endif
 
-#include <embr/bmgr/dev/lcd_touch.h>    // Just to make sure he compiles
+#include <embr/bmgr/dev/lcd_touch.h>
+#include <embr/bmgr/iterator.h>
 
 #include <console_simple_init.h>
 
@@ -43,8 +44,19 @@ extern "C" void app_main(void)
 #endif
 
 #ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
-    if(embr_lvgl_init() == ESP_OK)
+    [[maybe_unused]]    lv_display_t* disp;
+
+    if(embr_lvgl_init(CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_NAME, &disp) == ESP_OK)
+    {
+#ifdef CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT
+        using namespace embr;
+        using iterator = bmgr::device_iterator<bmgr::constants::device_type_lcd_touch>;
+
+        iterator touch = iterator::begin();
+        lvgl::add_touch(disp, *touch);
+#endif
         lvgl_hello();
+    }
 #endif
 
     ESP_ERROR_CHECK(console_cmd_init());

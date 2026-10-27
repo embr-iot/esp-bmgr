@@ -22,13 +22,19 @@ class device<constants::device_type_lcd_touch> : public detail::device<
     using base_type = detail::device<
         dev_lcd_touch_handles_t,
         void>;
+    using base_type::handle_;
 
 public:
     static constexpr const char* type = constants::device_type_lcd_touch;
 
     esp_lcd_touch_handle_t touch_handle() const
     {
-        return base_type::handle_->touch_handle;
+        return handle_->touch_handle;
+    }
+
+    esp_lcd_panel_io_handle_t io_handle() const
+    {
+        return handle_->io_handle;
     }
 };
 #else
