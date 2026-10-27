@@ -25,15 +25,19 @@ touch_state state;
 // Logs screen coordinates of each touch press
 void touch_init()
 {
+    using namespace embr::lvgl;
+
     if(!lvgl_port_lock(0))   return;
 
-    embr::lvgl::add_event_cb(lv_screen_active(), [](lv_event_t* event, touch_state* s)
+    add_event_cb(lv_screen_active(), [](lv_event_t* event, touch_state* s)
         {
             ++s->presses;
 
-            if(auto point = embr::lvgl::get_point(event))
-                ESP_LOGI(TAG, "touch: press %u at x=%d y=%d",
-                    s->presses, (int)point->x, (int)point->y);
+            // Pressed always comes from an indev, so crash if not
+            lv_point_t point = get_point(event).value();
+
+            ESP_LOGI(TAG, "touch: press %u at x=%d y=%d",
+                s->presses, (int)point.x, (int)point.y);
         },
         LV_EVENT_PRESSED, &state);
 
