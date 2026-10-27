@@ -1,5 +1,6 @@
 #include <embr/bmgr/lvgl.h>
 
+#include <esp_lvgl_port.h>
 #include <lvgl.h>
 
 #include <esp_log.h>
@@ -29,7 +30,7 @@ void lvgl_hello()
 
     lvgl_port_unlock();
 
-#if CONFIG_EMBR_LVGL_THUNK
+#if EMBR_LVGL_THUNK
     embr::lvgl::async_call([label]() { lv_label_set_text(label, "Hello world!"); });
 #endif
 }

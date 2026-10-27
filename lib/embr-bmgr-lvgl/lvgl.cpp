@@ -17,6 +17,8 @@
 
 #include <string_view>
 
+#ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
+
 static const char* TAG = "embr::bmgr::lvgl";
 
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
@@ -191,3 +193,5 @@ extern "C" esp_err_t embr_lvgl_init(const char* name, lv_display_t** disp_out)
 
     return ESP_FAIL;
 }
+
+#endif

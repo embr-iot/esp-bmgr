@@ -5,8 +5,7 @@
 #include <embr/platform/freertos/mutex.h>
 #include <embr/thunk.h>
 
-#if __has_include(<esp_lvgl_port.h>) == false
-#else
+#if __has_include(<esp_lvgl_port.h>) && defined(CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT)
 #include <esp_lvgl_port.h>
 
 #define EMBR_BMGR_LVGL 1
@@ -34,7 +33,8 @@ lv_indev_t* add_touch(lv_display_t*,
 
 }
 
-#if CONFIG_EMBR_LVGL_THUNK
+#ifdef CONFIG_EMBR_LVGL_THUNK
+#define EMBR_LVGL_THUNK 1
 namespace embr::lvgl::detail {
 
 extern embr::layer1::thunk<

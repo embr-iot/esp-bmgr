@@ -16,7 +16,5 @@ dependencies:
   embr-bmgr:
     path: ../../../lib/embr-bmgr
   embr-bmgr-lvgl:
-    matches:
-      - if: '$CONFIG{ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT} == True'
     path: ../../../lib/embr-bmgr-lvgl
   espressif/console_simple_init: ^1.1.0

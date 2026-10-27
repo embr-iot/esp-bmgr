@@ -1,7 +1,7 @@
 menu "embr::bmgr::lvgl"
 
     config EMBR_LVGL_THUNK
-        bool "Activate our own advanced async_call"
+        bool "Enable embr::thunk based async_call"
         default y
         help
             Somewhat experimental
