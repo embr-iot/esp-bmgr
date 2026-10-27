@@ -17,4 +17,6 @@ dependencies:
     path: ../../../lib/embr-bmgr
   embr-bmgr-lvgl:
     path: ../../../lib/embr-bmgr-lvgl
+  embr-lvgl:
+    path: ../../../lib/embr-lvgl
   espressif/console_simple_init: ^1.1.0
