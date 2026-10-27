@@ -1,5 +1,20 @@
 menu "embr::bmgr::lvgl"
 
+    if ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
+
+        config ESP_BOARD_DEV_DISPLAY_LCD_NAME
+            string "bmgr name for LCD device"
+            default "display_lcd"
+
+        config EMBR_LVGL_INIT_TOUCH
+            bool "Auto register first lcd_touch found with LVGL"
+            default y if ESP_BOARD_DEV_LCD_TOUCH_SUPPORT
+            help
+                Disable this if you have lcd touch but never use it and don't
+                want the extra memory associated with LVGL registration
+
+    endif
+
     config EMBR_LVGL_THUNK
         bool "Enable embr::thunk based async_call"
         default y
@@ -22,16 +37,5 @@ menu "embr::bmgr::lvgl"
         bool "Place framebuffer in PSRAM"
         default y
         depends on SPIRAM
-
-    # EXPERIMENTAL, see if we can disable LVGL examples this way instead
-    # of in sdkconfig.defaults since we don't always have lvgl anyway
-    # Seems to work well
-    config LV_BUILD_EXAMPLES
-        bool
-        default n
-
-    config LV_BUILD_DEMOS
-        bool
-        default n
 
 endmenu

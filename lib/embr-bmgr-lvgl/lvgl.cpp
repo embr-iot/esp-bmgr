@@ -91,11 +91,9 @@ lv_indev_t* add_touch(lv_display_t* disp, const bmgr::dev::lcd_touch& touch)
 }
 #endif
 
-}
-
-extern "C" esp_err_t embr_lvgl_init(const char* name, lv_display_t** disp_out)
+esp_err_t init(const char* name, lv_display_t** disp_out)
 {
-    embr::bmgr::dev::display_lcd lcd;
+    bmgr::dev::display_lcd lcd;
     
     esp_err_t ret;
 
@@ -185,6 +183,13 @@ extern "C" esp_err_t embr_lvgl_init(const char* name, lv_display_t** disp_out)
     {
         fake_encoder_init(disp);
         if(disp_out)    *disp_out = disp;
+#ifdef CONFIG_EMBR_LVGL_INIT_TOUCH
+        using namespace embr;
+        using iterator = bmgr::device_iterator<bmgr::constants::device_type_lcd_touch>;
+
+        iterator touch = iterator::begin();
+        lvgl::add_touch(disp, *touch);
+#endif
         return ESP_OK;
     }
 
@@ -193,5 +198,7 @@ extern "C" esp_err_t embr_lvgl_init(const char* name, lv_display_t** disp_out)
 
     return ESP_FAIL;
 }
+
+}   // namespace embr::lvgl
 
 #endif

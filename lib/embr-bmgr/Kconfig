@@ -1,11 +1,3 @@
 menu "embr::bmgr"
 
-    if ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
-
-        config ESP_BOARD_DEV_DISPLAY_LCD_NAME
-            string "display_lcd"
-            default "display_lcd"
-
-    endif
-
 endmenu

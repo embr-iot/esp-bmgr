@@ -12,21 +12,17 @@
 
 #include <esp_err.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-esp_err_t embr_lvgl_init(
-    const char* name = CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_NAME,
-    lv_display_t** disp_out = nullptr
-);
-
-
-#ifdef __cplusplus
-}
-#endif
-
 namespace embr::lvgl {
+
+esp_err_t init(
+    const char* name = CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_NAME,
+    lv_display_t** = nullptr);
+
+inline esp_err_t init(lv_display_t** disp)
+{
+    return init(CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_NAME, disp);
+}
+
 
 lv_indev_t* add_touch(lv_display_t*,
     const bmgr::device<bmgr::constants::device_type_lcd_touch>&);

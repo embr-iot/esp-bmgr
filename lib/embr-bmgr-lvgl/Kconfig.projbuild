@@ -1,0 +1,13 @@
+# EXPERIMENTAL, see if we can disable LVGL examples this way instead
+# of in sdkconfig.defaults since we don't always have lvgl anyway
+# Seems to work well
+# Grok Bot tells us that .projbuild takes precendence over regular Kconfig,
+# meaning our settings here win out over LVGL Kconfig
+config LV_BUILD_EXAMPLES    # ignore: multiple-definition
+    bool
+    default n
+
+config LV_BUILD_DEMOS       # ignore: multiple-definition
+    bool
+    default n
+

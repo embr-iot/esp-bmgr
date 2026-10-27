@@ -46,15 +46,8 @@ extern "C" void app_main(void)
 #ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
     [[maybe_unused]]    lv_display_t* disp;
 
-    if(embr_lvgl_init(CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_NAME, &disp) == ESP_OK)
+    if(embr::lvgl::init(&disp) == ESP_OK)
     {
-#ifdef CONFIG_ESP_BOARD_DEV_LCD_TOUCH_SUPPORT
-        using namespace embr;
-        using iterator = bmgr::device_iterator<bmgr::constants::device_type_lcd_touch>;
-
-        iterator touch = iterator::begin();
-        lvgl::add_touch(disp, *touch);
-#endif
         lvgl_hello();
     }
 #endif
