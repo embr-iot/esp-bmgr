@@ -17,6 +17,7 @@
 #include <nvs_flash.h>
 
 void lvgl_hello();
+void touch_init();
 void audio_init();
 void buttons_init();
 
@@ -49,6 +50,9 @@ extern "C" void app_main(void)
     if(embr::lvgl::init(&disp) == ESP_OK)
     {
         lvgl_hello();
+#ifdef CONFIG_EMBR_LVGL_INIT_TOUCH
+        touch_init();
+#endif
     }
 #endif
 
