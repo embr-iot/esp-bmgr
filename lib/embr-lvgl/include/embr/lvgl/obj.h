@@ -3,9 +3,11 @@
 // Mirrors lvgl/core/lv_obj.h, also touches lv_obj_pos.h and lv_obj_style.h
 // Thin non-owning handle, not a comprehensive LVGL wrapper
 
+#include "obj_event.h"
+
 #include <lvgl.h>
 
-#include "obj_event.h"
+#include <optional>
 
 // LVGL 9.6 adds per-flag calls (lv_obj_set_hidden etc.) and deprecates generic ones
 #define FEATURE_EMBR_LVGL_PER_FLAG_API \
@@ -16,11 +18,21 @@ namespace embr::lvgl::inline wrapper {
 class object
 {
 protected:
-    lv_obj_t* obj_{};
+    lv_obj_t* obj_;
 
 public:
     constexpr object() = default;
+    constexpr object(std::nullopt_t) : obj_{}  {};
     constexpr object(lv_obj_t* o) : obj_{o}     {}
+
+    // Dormant, experimental
+    struct deleter
+    {
+        void operator()(lv_obj_t* obj) const noexcept
+        {
+            lv_obj_delete(obj);
+        }
+    };
 
     // Creates child of this object
     object create() const { return lv_obj_create(obj_); }
@@ -85,8 +97,36 @@ public:
         return wrapper::add_event_cb(obj_, F{}, filter, context);
     }
 
+    template <class F>
+    lv_event_dsc_t* add_event_cb(F, lv_event_code_t filter) const
+    {
+        return wrapper::add_event_cb(obj_, F{}, filter);
+    }
+
     // Dumb wrapper, so freely converts to underlying lv_obj_t
     constexpr operator lv_obj_t*() const { return obj_; }
+};
+
+// Don't do this, we don't want an object*
+//using unique_object = std::unique_ptr<object, object::deleter>;
+
+class unique_object : public object
+{
+public:
+    constexpr explicit unique_object(lv_obj_t* o = nullptr) :
+        object{o}   {}
+
+    constexpr unique_object(const unique_object&) = delete;
+    constexpr unique_object(unique_object&& move_from) :
+        object{move_from.obj_}
+    {
+        move_from.obj_ = nullptr;
+    }
+    
+    ~unique_object()
+    {
+        if(obj_)    lv_obj_delete(obj_);
+    }
 };
 
 inline void hidden(object o, bool v)

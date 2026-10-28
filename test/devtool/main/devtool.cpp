@@ -2,6 +2,7 @@
 
 #ifdef CONFIG_ESP_BOARD_DEV_DISPLAY_LCD_SUPPORT
 #include <embr/bmgr/lvgl.h>
+#include <embr/lvgl/obj.h>        // Not needed yet, just compile testing
 #endif
 
 #include <embr/bmgr/dev/lcd_touch.h>

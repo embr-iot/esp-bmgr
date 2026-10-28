@@ -2,6 +2,7 @@
 
 #ifdef CONFIG_EMBR_LVGL_INIT_TOUCH
 #include <embr/lvgl/indev.h>
+#include <embr/lvgl/obj.h>
 #include <embr/lvgl/obj_event.h>
 
 #include <esp_lvgl_port.h>
@@ -29,8 +30,13 @@ void touch_init()
 
     if(!lvgl_port_lock(0))   return;
 
-    add_event_cb(lv_screen_active(), [](lv_event_t* event, touch_state* s)
+    object screen = lv_screen_active();
+
+    screen.add_event_cb([](lv_event_t* event, touch_state* s)
         {
+            [[maybe_unused]]
+            object screen = lv_screen_active();
+
             ++s->presses;
 
             // Pressed always comes from an indev, so crash if not
@@ -40,6 +46,14 @@ void touch_init()
                 s->presses, (int)point.x, (int)point.y);
         },
         LV_EVENT_PRESSED, &state);
+
+    screen.add_event_cb([](lv_event_t* event)
+        {
+            [[maybe_unused]]
+            object screen = lv_screen_active();
+
+        },
+        LV_EVENT_RELEASED);
 
     lvgl_port_unlock();
 }

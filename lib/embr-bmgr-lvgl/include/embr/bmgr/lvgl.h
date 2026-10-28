@@ -29,6 +29,8 @@ lv_indev_t* add_touch(lv_display_t*,
 
 }
 
+// 28OCT26 DEBT: Put thunk stuff elsewhere.  Its natural home is embr-lvgl, but I don't
+// want to saddle that guy with embr dependency just yet
 #ifdef CONFIG_EMBR_LVGL_THUNK
 #define EMBR_LVGL_THUNK 1
 namespace embr::lvgl::detail {
