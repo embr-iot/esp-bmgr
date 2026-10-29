@@ -5,6 +5,7 @@
 #include <embr/lvgl/obj.h>        // Not needed yet, just compile testing
 #endif
 
+#include <embr/bmgr/dev/ethernet.h>     // Not used, just compile testing
 #include <embr/bmgr/dev/lcd_touch.h>
 #include <embr/bmgr/iterator.h>
 
