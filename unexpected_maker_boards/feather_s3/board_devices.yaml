@@ -40,6 +40,19 @@ devices:
       - gpio_name: gpio_ldo2
         active_level: 1
 
+  # Blue LED (GPIO13, active-high)
+  - name: user_led
+    type: gpio_ctrl
+    version: default
+    config:
+      # Active-high per the FeatherS3 P8 schematic:
+      # IO13 -> D6 (blue) anode, cathode -> R7 2K -> GND.
+      # https://github.com/UnexpectedMaker/esp32s3/blob/aa22c4a3a56539befe914a3b05787dc608d17b3a/schematics/schematic-feathers3_p8.pdf
+      active_level: 1
+      default_level: 0
+    peripherals:
+      - gpio_name: gpio_led
+
   - name: led_strip
     type: led_strip                      # The type of the device, must be led_strip
     chip: ws2812                         # LED strip chip/model name

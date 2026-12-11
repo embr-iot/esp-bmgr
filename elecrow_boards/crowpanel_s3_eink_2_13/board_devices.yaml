@@ -23,6 +23,20 @@ devices:
     peripherals:
       - gpio_name: gpio_menu
 
+  # Red LED (GPIO19, active-high)
+  - name: user_led
+    type: gpio_ctrl
+    version: default
+    config:
+      # Active-high per the "POWER LED" block of Elecrow's schematic:
+      # IO19_LED -> R5 4.7K -> D1 (red) anode, cathode -> GND. The alternate
+      # 3V3 feed through R6 is not fitted.
+      # https://github.com/Elecrow-RD/ESP32_S3-Ink-Screen/blob/135ac7f270367d4f59573a00a5c2b8aa180b10e1/ESP32_S3%20Ink%20Screen%20Information/2.13%20Inch_ESP32_S3/Schematic%20diagram/CrowPanel%20ESP32%20Display-2.13(E)%20Inch.pdf
+      active_level: 1
+      default_level: 0
+    peripherals:
+      - gpio_name: gpio_led
+
   # https://github.com/Elecrow-RD/ESP32_S3-Ink-Screen/blob/135ac7f270367d4f59573a00a5c2b8aa180b10e1/ESP32_S3%20Ink%20Screen%20Information/2.13%20Inch_ESP32_S3/Example%20Code/2.13_refresh_time/EPD_Init.h
   - name: display_lcd          # The name of the device, must be unique
     type: display_lcd          # The type of the device, must be unique
