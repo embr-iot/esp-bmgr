@@ -60,6 +60,20 @@ devices:
     peripherals:
       - gpio_name: gpio_lcd_bl
 
+  # Red LED marked "#13" (GPIO13, active-high)
+  - name: user_led
+    type: gpio_ctrl
+    version: default
+    config:
+      # Active-high per both the TFT and Reverse TFT Feather Eagle schematics:
+      # IO13 -> R10 5.1K -> D3 (red) anode, cathode -> GND.
+      # https://github.com/adafruit/Adafruit-ESP32-S3-TFT-Feather-PCB/blob/e2cfb6b5e5edb46688429b701eead7a78738b0f8/Adafruit%20ESP32-S3%20TFT%20Feather.sch
+      # https://github.com/adafruit/Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB/blob/633459d74623227a18f7c4b1594db0840ba5592d/Adafruit%20ESP32-S3%20Reverse%20TFT%20Feather.sch
+      active_level: 1
+      default_level: 0
+    peripherals:
+      - gpio_name: gpio_led
+
   - name: lcd_power
     type: power_ctrl
     sub_type: gpio
