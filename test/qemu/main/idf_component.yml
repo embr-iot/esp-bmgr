@@ -1,0 +1,5 @@
+## IDF Component Manager Manifest File
+dependencies:
+  espressif/esp_board_manager: ^0.7.2
+  qemu_boards:
+    path: ../../../qemu_boards

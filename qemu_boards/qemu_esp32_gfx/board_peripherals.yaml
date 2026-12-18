@@ -1,0 +1,19 @@
+# Peripherals for the QEMU virtual ESP32 + RGB display
+#
+# The virtual panel (esp_lcd_qemu_rgb) is memory mapped, not a bus device. It
+# needs no pins. But bmgr's display_lcd device only offers real bus sub types
+# (spi, i80, rgb, ...), and the 'spi' one insists on a real SPI bus and panel
+# IO. So this is a *decoy* SPI bus: it is initialized, a panel IO is created on
+# it, and then setup_device.c ignores that IO and builds the QEMU panel
+# instead. Nothing is ever clocked out of these pins.
+peripherals:
+  - name: spi_display
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        sclk_io_num: 18
+        mosi_io_num: 23
+        miso_io_num: -1
+        max_transfer_sz: 4096
