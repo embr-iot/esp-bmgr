@@ -1,0 +1,30 @@
+# Devices for the QEMU virtual ESP32 + RGB display
+devices:
+  # ---------- Virtual RGB panel ----------
+  # x_max/y_max are the QEMU window size. bits_per_pixel 16 = RGB565.
+  # Window size is read back by setup_device.c, so resizing is a YAML-only change.
+  - name: display_lcd
+    chip: qemu_rgb
+    type: display_lcd
+    sub_type: spi
+    version: default
+    dependencies:
+      espressif/esp_lcd_qemu_rgb: "^1.0.2"
+    config:
+      x_max: 320
+      y_max: 240
+      need_reset: false
+      # The QEMU panel takes native little endian RGB565, so no byte swap in LVGL
+      frame_format: RGB565_LE
+      io_spi_config:
+        cs_gpio_num: -1        # decoy, see board_peripherals.yaml
+        dc_gpio_num: -1
+        spi_mode: 0
+        pclk_hz: 1000000
+      lcd_panel_config:
+        reset_gpio_num: -1
+        bits_per_pixel: 16
+        data_endian: LCD_RGB_DATA_ENDIAN_LITTLE
+        vendor_config: NULL
+    peripherals:
+      - spi_name: spi_display

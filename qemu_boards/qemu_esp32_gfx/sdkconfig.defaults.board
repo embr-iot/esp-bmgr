@@ -1,0 +1,5 @@
+# QEMU virtual ESP32: no real flash chip, 4 MB image is plenty and keeps the QEMU flash image small
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+# 80 MHz would speed up QEMU startup (cpu_start to app_main ~1.6 s -> ~0.02 s)
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y

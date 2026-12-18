@@ -1,0 +1,11 @@
+version: 0.1.0
+description: "embr-iot board support collection: QEMU virtual boards"
+
+dependencies:
+  espressif/esp_board_manager: ">=0.6.0"
+
+tags:
+  - board_manager
+  - esp_board_manager
+  - embr
+  - qemu

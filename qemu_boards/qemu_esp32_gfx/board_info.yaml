@@ -1,0 +1,5 @@
+board: qemu_esp32_gfx
+chip: esp32
+version: 1.0.0
+description: "Virtual ESP32 for Espressif's QEMU fork, with the virtual RGB display (esp_lcd_qemu_rgb)"
+manufacturer: "embr-iot"
