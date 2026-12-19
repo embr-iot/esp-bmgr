@@ -30,10 +30,3 @@ Espressif sources as guidance, and some are adapted from them:
   Copyright 2026 Espressif Systems (Shanghai) CO., LTD
   License: Espressif Modified MIT License
   (SPDX-License-Identifier: LicenseRef-Espressif-Modified-MIT)
-
-* lib/embr-bmgr-console/CMakeLists.txt
-  The "-u" linker option that keeps a console command registration function
-  linked follows components/console_cmd_mqtt/CMakeLists.txt in
-  espressif/esp-protocols (https://github.com/espressif/esp-protocols).
-  Copyright 2024 Espressif Systems (Shanghai) CO LTD
-  License: Apache License 2.0
